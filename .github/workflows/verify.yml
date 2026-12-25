@@ -18,7 +18,9 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Pinned: setup-ruby has no prebuilt Ruby 3.3.3 (.ruby-version) for the
+    # newer image that ubuntu-latest now points to.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     services:
