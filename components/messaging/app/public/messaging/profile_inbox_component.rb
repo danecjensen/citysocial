@@ -22,16 +22,32 @@ module Messaging
       @unread_count ||= Messaging::Inbox.unread_count(@user.id)
     end
 
+    # Each row reads from page-wide lookups (one query apiece) rather than
+    # querying the other resident, latest message, and unread count per row.
     def other_participant(conversation)
-      conversation.other_participant(@user.id)
+      other_participants[conversation.other_participant_id(@user.id)]
     end
 
     def last_message(conversation)
-      conversation.messages.last
+      last_messages[conversation.id]
     end
 
     def unread_for(conversation)
-      conversation.unread_count_for(@user.id)
+      unread_counts.fetch(conversation.id, 0)
+    end
+
+    def other_participants
+      @other_participants ||= PlatformCore::Graph.users(
+        conversations.map { |conversation| conversation.other_participant_id(@user.id) }
+      )
+    end
+
+    def last_messages
+      @last_messages ||= Message.latest_by_conversation(conversations.map(&:id))
+    end
+
+    def unread_counts
+      @unread_counts ||= Message.unread_counts_by_conversation(conversations.map(&:id), @user.id)
     end
 
     def conversation_path(conversation)

@@ -59,6 +59,24 @@ RSpec.describe "Messaging", type: :request do
     expect(conversation.messages.last.sender_id).to eq(neighbor.id)
   end
 
+  it "renders the inbox in a flat number of queries as conversations grow" do
+    sign_in(resident)
+    start_thread = lambda do
+      other = create(:user)
+      conversation = create(:messaging_conversation, first_participant: resident, second_participant: other)
+      create(:messaging_message, conversation: conversation, sender_id: other.id, body: "Hi from #{other.handle}")
+    end
+
+    start_thread.call
+    few = select_count { get "/messaging" }
+
+    4.times { start_thread.call }
+    many = select_count { get "/messaging" }
+
+    expect(response.body).to include("1 unread", "Hi from")
+    expect(many).to eq(few)
+  end
+
   it "reuses the existing participant pair instead of creating duplicate conversations" do
     conversation = create(
       :messaging_conversation,
@@ -287,5 +305,17 @@ RSpec.describe "Messaging", type: :request do
 
   def sign_in(user)
     post "/login", params: { email: user.email, password: "s3cret-password" }
+  end
+
+  def select_count(&block)
+    count = 0
+    counter = lambda do |*args|
+      payload = args.last
+      next if payload[:cached] || payload[:name] == "SCHEMA"
+
+      count += 1 if payload[:sql].start_with?("SELECT")
+    end
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+    count
   end
 end
