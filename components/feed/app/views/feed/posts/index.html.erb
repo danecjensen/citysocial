@@ -33,7 +33,7 @@
   <% if @posts.any? %>
     <div class="space-y-5">
       <% @posts.each do |post| %>
-        <%= render "post", post: post, author: @authors[post.author_id], detailed: false %>
+        <%= render "post", post: post, author: @authors[post.author_id], viewer: @viewer, detailed: false %>
       <% end %>
     </div>
   <% else %>

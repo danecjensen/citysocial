@@ -49,18 +49,6 @@ module Feed
       kind.titleize
     end
 
-    def reaction_for(user_id)
-      reactions.detect { |reaction| reaction.user_id == user_id } if user_id
-    end
-
-    def saved_by?(user_id)
-      user_id.present? && saves.any? { |save| save.user_id == user_id }
-    end
-
-    def poll_vote_for(user_id)
-      poll_votes.detect { |vote| vote.user_id == user_id } if user_id
-    end
-
     def poll_votes_total
       poll_options.sum(&:votes_count)
     end
