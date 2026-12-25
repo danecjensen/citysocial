@@ -119,4 +119,4 @@ into CLAUDE.md.
   The async side effect is then merely lost until the queue backend exists — never a
   reason to fail the domain write. (Provision Redis + run a Sidekiq worker so those
   jobs actually execute; the resilience is defense-in-depth for transient outages.)
-- A fresh clone has no `app/assets/builds/tailwind.css`, so request specs fail en masse with Propshaft::MissingAssetError. `bin/verify` now builds it first; if you run rspec directly, run `bin/rails tailwindcss:build` once.
+- A fresh clone has no `app/assets/builds/tailwind.css`, so request specs fail en masse with Propshaft::MissingAssetError. Run `bin/rails tailwindcss:build` once before `bin/verify` or rspec.

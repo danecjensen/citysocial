@@ -24,8 +24,9 @@ One item per run. Never more.
 
 ## What "done" means for a run
 
-- `bin/verify` exits 0 locally (it builds Tailwind, then runs RSpec, Packwerk
-  and RuboCop). CI runs the same script on the PR.
+- `bin/verify` exits 0 locally (RSpec, Packwerk and RuboCop). Run
+  `bin/rails tailwindcss:build` once first: a fresh clone has no stylesheet and
+  every request spec fails without it. CI runs the same script on the PR.
 - The PR description says what a resident sees before and after, which
   backlog item it closes, and how it was tested.
 - `routines/backlog.json` and `routines/progress.md` record the run.

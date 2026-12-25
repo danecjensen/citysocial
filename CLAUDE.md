@@ -53,15 +53,16 @@ It creates the engine, wires it into the Gemfile + routes, and writes a nested
 bundle install
 cp .env.example .env          # Postgres + Redis on localhost
 bin/rails db:create db:schema:load
-bin/verify                    # builds Tailwind, then RSpec + Packwerk + RuboCop
+bin/rails tailwindcss:build   # once per fresh clone, before any spec run
+bin/verify                    # RSpec + Packwerk + RuboCop
 bin/dev                       # server + Tailwind watcher; home redirects to /feed
 ```
 
-- `bin/verify` builds `app/assets/builds/tailwind.css` first. Without that
-  build every request spec fails with `Propshaft::MissingAssetError`, which
-  looks like a broken app but is only a missing stylesheet.
-- CI (`.github/workflows/verify.yml`) runs `bin/verify` on every PR and on
-  pushes to `master`, with Postgres 16 and Redis 7 services.
+- Build Tailwind before running specs. The stylesheet is git-ignored, and
+  without it every request spec fails with `Propshaft::MissingAssetError`,
+  which looks like a broken app but is only a missing stylesheet.
+- CI runs `bin/verify` on pull requests once the GitHub Actions workflow
+  (added in PR #59) is on `master`.
 - Production is the Heroku app `citysocial-app` (atxatx.com). `Procfile`'s
   release phase runs `db:migrate`. Operations, logs, Sentry and PostHog are
   in `docs/operations.md`.
