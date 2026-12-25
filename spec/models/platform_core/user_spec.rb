@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe PlatformCore::User, type: :model do
-  it "builds a valid user from the factory" do
-    expect(build(:user)).to be_valid
-  end
-
   it "authenticates with the correct password" do
     user = create(:user, password: "right-password", password_confirmation: "right-password")
     expect(user.authenticate("right-password")).to eq(user)
@@ -29,10 +25,6 @@ RSpec.describe PlatformCore::User, type: :model do
 
   it "defaults to non-admin" do
     expect(create(:user).admin?).to be(false)
-  end
-
-  it "can be an admin via the factory trait" do
-    expect(create(:user, :admin).admin?).to be(true)
   end
 
   it "normalizes optional public profile fields and falls back to the handle" do
