@@ -5,6 +5,24 @@ RSpec.describe "Marketplace", type: :request do
     post "/login", params: { email: user.email, password: password }
   end
 
+  def select_count(&block)
+    count = 0
+    counter = lambda do |*args|
+      payload = args.last
+      next if payload[:cached] || payload[:name] == "SCHEMA"
+
+      count += 1 if payload[:sql].start_with?("SELECT")
+    end
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+    count
+  end
+
+  def create_listing_with_photo
+    create(:listing).tap do |listing|
+      listing.photos.attach(io: StringIO.new(TestImages.png_1x1), filename: "item.png", content_type: "image/png")
+    end
+  end
+
   it "browses listings publicly with search and category filters" do
     create(:listing, title: "Vintage Bicycle", category: "for_sale_other")
     create(:listing, title: "Studio Apartment", category: "housing_rent")
@@ -20,6 +38,17 @@ RSpec.describe "Marketplace", type: :request do
     get "/marketplace", params: { category: "housing_rent" }
     expect(response.body).to include("Studio Apartment")
     expect(response.body).not_to include("Vintage Bicycle")
+  end
+
+  it "renders listing photos in a flat number of queries as the board grows" do
+    create_listing_with_photo
+    few = select_count { get "/marketplace" }
+
+    4.times { create_listing_with_photo }
+    many = select_count { get "/marketplace" }
+
+    expect(Capybara.string(response.body)).to have_css("img[alt^='Great item number']", count: 5)
+    expect(many).to eq(few)
   end
 
   it "requires login to post a listing" do
