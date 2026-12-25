@@ -5,6 +5,18 @@ RSpec.describe "Communities", type: :request do
     post "/login", params: { email: user.email, password: password }
   end
 
+  def select_count(&block)
+    count = 0
+    counter = lambda do |*args|
+      payload = args.last
+      next if payload[:cached] || payload[:name] == "SCHEMA"
+
+      count += 1 if payload[:sql].start_with?("SELECT")
+    end
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+    count
+  end
+
   it "lists communities publicly" do
     create(:community, name: "austinfood")
     get "/communities"
@@ -101,6 +113,26 @@ RSpec.describe "Communities", type: :request do
     get "/communities/#{community.slug}/posts/#{post_record.id}"
     show = Capybara.string(response.body)
     expect(show).to have_css("button[aria-label='Upvote'][aria-pressed='true'].bg-brand-600")
+  end
+
+  it "renders community posts and post comments in a flat number of queries as they grow" do
+    community = create(:community)
+    post_record = create(:community_post, community: community)
+    add_comment = -> { Communities::Comment.create!(post: post_record, body: "Me too", author_id: create(:user).id) }
+    add_comment.call
+    login_as(create(:user))
+
+    few_posts = select_count { get "/communities/#{community.slug}" }
+    few_comments = select_count { get "/communities/#{community.slug}/posts/#{post_record.id}" }
+
+    4.times do
+      create(:community_post, community: community)
+      add_comment.call
+    end
+
+    expect(select_count { get "/communities/#{community.slug}" }).to eq(few_posts)
+    expect(select_count { get "/communities/#{community.slug}/posts/#{post_record.id}" }).to eq(few_comments)
+    expect(response.body).to include("Me too")
   end
 
   it "highlights the downvoted comment for the voter" do

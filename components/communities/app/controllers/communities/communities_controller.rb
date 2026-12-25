@@ -8,7 +8,9 @@ module Communities
     end
 
     def show
-      @posts = @community.posts.hot
+      @posts = @community.posts.hot.to_a
+      @authors = PlatformCore::Graph.users(@posts.map(&:author_id))
+      @my_votes = Communities::Post.vote_values_for(@posts, current_user&.id)
     end
 
     def new

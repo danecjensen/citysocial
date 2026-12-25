@@ -6,7 +6,9 @@ module Communities
 
     def show
       @comment_sort = params[:sort] == "top" ? :top : :new
-      @comments = @comment_sort == :top ? @post.comments.top : @post.comments.chronological
+      @comments = (@comment_sort == :top ? @post.comments.top : @post.comments.chronological).to_a
+      @authors = PlatformCore::Graph.users([@post.author_id, *@comments.map(&:author_id)])
+      @my_comment_votes = Communities::Comment.vote_values_for(@comments, current_user&.id)
     end
 
     def new
