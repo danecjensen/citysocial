@@ -51,6 +51,18 @@ RSpec.describe "Marketplace", type: :request do
     expect(many).to eq(few)
   end
 
+  it "serves listing photos through the host app's Active Storage routes" do
+    listing = create_listing_with_photo
+
+    get "/marketplace"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("/rails/active_storage/blobs/")
+
+    get "/marketplace/#{listing.slug}"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("/rails/active_storage/blobs/")
+  end
+
   it "requires login to post a listing" do
     get "/marketplace/new"
     expect(response).to redirect_to("/login")
