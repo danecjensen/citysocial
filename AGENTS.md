@@ -47,6 +47,27 @@ It creates the engine, wires it into the Gemfile + routes, and writes a nested
 `CLAUDE.md`. Then fill in models/controllers/views and declare events in
 `lib/marketplace/events.rb`.
 
+## Run, test and deploy (start here on a fresh clone)
+
+```bash
+bundle install
+cp .env.example .env          # Postgres + Redis on localhost
+bin/rails db:create db:schema:load
+bin/verify                    # builds Tailwind, then RSpec + Packwerk + RuboCop
+bin/dev                       # server + Tailwind watcher; home redirects to /feed
+```
+
+- `bin/verify` builds `app/assets/builds/tailwind.css` first. Without that
+  build every request spec fails with `Propshaft::MissingAssetError`, which
+  looks like a broken app but is only a missing stylesheet.
+- CI (`.github/workflows/verify.yml`) runs `bin/verify` on every PR and on
+  pushes to `master`, with Postgres 16 and Redis 7 services.
+- Production is the Heroku app `citysocial-app` (atxatx.com). `Procfile`'s
+  release phase runs `db:migrate`. Operations, logs, Sentry and PostHog are
+  in `docs/operations.md`.
+- Scheduled agent runs start at `LOOP.md`, which names the current product
+  priority (the Austin newspaper) and points at the full routine.
+
 ## Feature scoping rules
 
 Read `northstar.md` whenever choosing or scoping product work. It describes the durable

@@ -4,6 +4,12 @@
 set -uo pipefail
 fail=0
 
+echo "== tailwind (layouts need the built stylesheet) =="
+# Request specs render the layout, which links tailwind.css. A fresh clone has
+# no build, so every request spec fails with Propshaft::MissingAssetError
+# unless the stylesheet is compiled first.
+bin/rails tailwindcss:build >/dev/null 2>&1 || { echo "tailwind build failed"; fail=1; }
+
 echo "== rspec =="
 bin/rails db:test:prepare >/dev/null 2>&1 || true
 bundle exec rspec || fail=1
