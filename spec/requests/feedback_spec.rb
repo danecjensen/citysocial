@@ -5,6 +5,18 @@ RSpec.describe "Feedback", type: :request do
     post "/login", params: { email: user.email, password: password }
   end
 
+  def select_count(&block)
+    count = 0
+    counter = lambda do |*args|
+      payload = args.last
+      next if payload[:cached] || payload[:name] == "SCHEMA"
+
+      count += 1 if payload[:sql].start_with?("SELECT")
+    end
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+    count
+  end
+
   it "browses, searches, and filters the public feedback board" do
     idea = create(:feedback_submission, title: "Saved marketplace searches", kind: "idea", area: "marketplace")
     create(:feedback_submission, title: "Feed page jumps", kind: "issue", area: "feed")
@@ -16,6 +28,17 @@ RSpec.describe "Feedback", type: :request do
     get "/feedback", params: { q: "saved", kind: "idea", area: "marketplace" }
     expect(response.body).to include(idea.title)
     expect(response.body).not_to include("Feed page jumps")
+  end
+
+  it "renders submission authors in a flat number of queries as the board grows" do
+    create(:feedback_submission, author_id: create(:user, handle: "first_voice").id)
+    few = select_count { get "/feedback" }
+
+    4.times { create(:feedback_submission) }
+    many = select_count { get "/feedback" }
+
+    expect(response.body).to include("@first_voice")
+    expect(many).to eq(few)
   end
 
   it "requires login to share or support feedback" do

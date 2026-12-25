@@ -1,3 +1,4 @@
+<% author = local_assigns.fetch(:author) { submission.author } %>
 <%= render PlatformCore::Ui::CardComponent.new do %>
   <div class="flex gap-4">
     <div class="flex w-20 shrink-0 flex-col items-center gap-1">
@@ -28,7 +29,7 @@
       </h2>
       <p class="mt-1 text-sm leading-relaxed text-ink-muted"><%= truncate(submission.description, length: 220) %></p>
       <p class="mt-3 font-mono text-xs text-ink-faint">
-        <% if submission.author %>@<%= submission.author.handle %> · <% end %><%= time_ago_in_words(submission.created_at) %> ago
+        <% if author %>@<%= author.handle %> · <% end %><%= time_ago_in_words(submission.created_at) %> ago
       </p>
     </div>
   </div>
