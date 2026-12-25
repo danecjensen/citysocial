@@ -119,3 +119,4 @@ into CLAUDE.md.
   The async side effect is then merely lost until the queue backend exists — never a
   reason to fail the domain write. (Provision Redis + run a Sidekiq worker so those
   jobs actually execute; the resilience is defense-in-depth for transient outages.)
+- The app_module generator inserts the new gem right after `feed` in the Gemfile, which breaks RuboCop Bundler/OrderedGems for most names; move the line into alphabetical order.

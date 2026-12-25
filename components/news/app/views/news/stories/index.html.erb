@@ -1,0 +1,48 @@
+<%= render PlatformCore::Ui::PageHeaderComponent.new(
+      title: "The Austin Paper",
+      subtitle: "What City Hall is deciding and what the city is announcing, from public sources, updated every day.") do |header| %>
+  <% if @section || @topic %>
+    <% header.with_actions do %>
+      <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: root_path) do %>All stories<% end %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if @topics.any? %>
+  <nav aria-label="Topics" class="mb-6 flex flex-wrap gap-2">
+    <% @topics.each do |topic| %>
+      <%= link_to topic, root_path(topic: topic),
+            class: (topic == @topic ? "rounded-full bg-brand-600 px-3 py-1 text-sm font-semibold text-white" : "rounded-full border border-line bg-surface px-3 py-1 text-sm font-semibold text-ink-muted hover:text-brand-700"),
+            "aria-current": (topic == @topic ? "page" : nil) %>
+    <% end %>
+  </nav>
+<% end %>
+
+<% if @lead %>
+  <div class="mb-8"><%= render "news/stories/story", story: @lead, lead: true %></div>
+
+  <div class="grid gap-8 lg:grid-cols-2">
+    <section aria-labelledby="city-hall-heading">
+      <h2 id="city-hall-heading" class="mb-2 font-display text-lg font-black text-ink">City Hall</h2>
+      <p class="mb-2 text-sm text-ink-muted">What the city has done about Council's directives, newest update first.</p>
+      <% if @city_hall.any? %>
+        <% @city_hall.each do |story| %><%= render "news/stories/story", story: story %><% end %>
+      <% else %>
+        <p class="py-4 text-sm text-ink-faint">No more City Hall stories here yet.</p>
+      <% end %>
+    </section>
+    <section aria-labelledby="around-town-heading">
+      <h2 id="around-town-heading" class="mb-2 font-display text-lg font-black text-ink">Around Town</h2>
+      <p class="mb-2 text-sm text-ink-muted">The city's own news releases: public safety, health and services.</p>
+      <% if @around_town.any? %>
+        <% @around_town.each do |story| %><%= render "news/stories/story", story: story %><% end %>
+      <% else %>
+        <p class="py-4 text-sm text-ink-faint">No more city news here yet.</p>
+      <% end %>
+    </section>
+  </div>
+<% else %>
+  <%= render PlatformCore::Ui::EmptyStateComponent.new(
+        title: "No stories yet",
+        body: "The news sync hasn't run yet. Once it does, Council follow-ups and city news show up here.") %>
+<% end %>

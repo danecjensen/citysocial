@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_08_15_090000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_25_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -279,6 +279,24 @@ ActiveRecord::Schema[7.2].define(version: 2026_08_15_090000) do
     t.index ["conversation_id", "read_at"], name: "index_messaging_messages_on_conversation_id_and_read_at"
     t.index ["conversation_id"], name: "index_messaging_messages_on_conversation_id"
     t.index ["sender_id"], name: "index_messaging_messages_on_sender_id"
+  end
+
+  create_table "news_stories", force: :cascade do |t|
+    t.string "source", limit: 100, null: false
+    t.string "external_id", limit: 500, null: false
+    t.string "section", limit: 50, null: false
+    t.string "headline", limit: 300, null: false
+    t.text "summary"
+    t.string "url", limit: 2048, null: false
+    t.datetime "published_at", null: false
+    t.string "topics", default: [], null: false, array: true
+    t.jsonb "details", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["published_at"], name: "index_news_stories_on_published_at"
+    t.index ["section"], name: "index_news_stories_on_section"
+    t.index ["source", "external_id"], name: "index_news_stories_on_source_and_external_id", unique: true
+    t.index ["topics"], name: "index_news_stories_on_topics", using: :gin
   end
 
   create_table "notifications_notifications", force: :cascade do |t|

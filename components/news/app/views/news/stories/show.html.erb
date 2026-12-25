@@ -1,0 +1,30 @@
+<% labels = { "request_type" => "Council action", "council_date" => "Council date", "sponsor" => "Sponsor",
+              "co_sponsors" => "Co-sponsors", "lead_department" => "Lead department", "item_status" => "Item status" } %>
+<div class="mx-auto max-w-3xl">
+  <p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
+  <%= render "news/stories/story", story: @story, lead: true %>
+
+  <% facts = labels.filter_map { |key, label| [label, @story.details[key]] if @story.details[key].present? } %>
+  <% if facts.any? %>
+    <div class="mt-6">
+    <%= render PlatformCore::Ui::CardComponent.new do %>
+      <dl class="grid gap-3 sm:grid-cols-2">
+        <% facts.each do |label, value| %>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-ink-faint"><%= label %></dt>
+            <dd class="mt-0.5 text-sm text-ink"><%= value %></dd>
+          </div>
+        <% end %>
+      </dl>
+    <% end %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <%= render PlatformCore::Ui::ButtonComponent.new(variant: :primary, href: @story.url) do %>Read it at the source<% end %>
+    <% if @story.details["data_url"].present? %>
+      <%= link_to "See the open data", @story.details["data_url"], class: "text-sm font-semibold text-brand-700 hover:underline" %>
+    <% end %>
+  </div>
+  <p class="mt-3 text-xs text-ink-faint">Source: <%= @story.source_label %>. City Social shows a short summary and links to the original.</p>
+</div>
