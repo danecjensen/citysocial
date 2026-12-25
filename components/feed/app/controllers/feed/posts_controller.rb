@@ -10,8 +10,9 @@ module Feed
 
     def show
       @comment = Feed::Comment.new
-      @comments = @post.comments.includes(:post).order(:created_at, :id)
+      @comments = @post.comments.order(:created_at, :id)
       @authors = PlatformCore::Graph.users([@post.author_id, *@comments.map(&:author_id)])
+      @viewer = Feed::ViewerState.for([@post], current_user.id)
     end
 
     def edit; end
@@ -67,14 +68,12 @@ module Feed
       @filter = params[:filter].presence_in(%w[saved])
       @posts = Feed::Timeline.for_user(current_user.id, saved: @filter == "saved")
       @authors = PlatformCore::Graph.users(@posts.map(&:author_id))
+      @viewer = Feed::ViewerState.for(@posts, current_user.id)
     end
 
     def set_post
       @post = Feed::Post.includes(
-        :reactions,
-        :saves,
-        :poll_votes,
-        { poll_options: :poll_votes },
+        :poll_options,
         { photos_attachments: :blob },
         { preview_image_attachment: :blob }
       ).find(params[:id])

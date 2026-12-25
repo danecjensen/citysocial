@@ -15,7 +15,7 @@
     <% end %>
   </div>
 
-  <%= render "post", post: @post, author: @authors[@post.author_id], detailed: true %>
+  <%= render "post", post: @post, author: @authors[@post.author_id], viewer: @viewer, detailed: true %>
 
   <div id="share">
     <%= render PlatformCore::Ui::ShareComponent.new(title: @post.title.presence || "CitySocial post", url: request.original_url) %>

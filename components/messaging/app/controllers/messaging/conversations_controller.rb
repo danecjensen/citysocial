@@ -16,8 +16,9 @@ module Messaging
         matching_ids = PlatformCore::Graph.public_profile_ids_matching(@query)
         @conversations = @conversations.with_other_participant_ids(current_user.id, matching_ids)
       end
-      @conversations = @conversations.recent.limit(50)
+      @conversations = @conversations.recent.limit(50).to_a
       @unread_count = Messaging::Inbox.unread_count(current_user.id)
+      load_inbox_rows
     end
 
     def show
@@ -56,6 +57,18 @@ module Messaging
     end
 
     private
+
+    # One query per column of the inbox instead of three or four per row: the
+    # other residents (avatars preloaded), each thread's latest message, and
+    # each thread's unread count for the viewer.
+    def load_inbox_rows
+      conversation_ids = @conversations.map(&:id)
+      @other_participants = PlatformCore::Graph.users(
+        @conversations.map { |conversation| conversation.other_participant_id(current_user.id) }
+      )
+      @last_messages = Message.latest_by_conversation(conversation_ids)
+      @unread_counts = Message.unread_counts_by_conversation(conversation_ids, current_user.id)
+    end
 
     def set_conversation
       @conversation = Conversation.for_participant(current_user.id).find(params[:id])

@@ -49,4 +49,24 @@ RSpec.describe Messaging::Message, type: :model do
       recipient_id: second_user.id
     )
   end
+
+  it "batch-loads each thread's newest message and the reader's unread count" do
+    reader = create(:user)
+    busy = create(:messaging_conversation, first_participant: reader)
+    quiet = create(:messaging_conversation, first_participant: reader)
+    empty = create(:messaging_conversation, first_participant: reader)
+    neighbor_id = busy.other_participant_id(reader.id)
+    create(:messaging_message, conversation: busy, sender_id: neighbor_id, body: "First", created_at: 3.minutes.ago)
+    create(:messaging_message, conversation: busy, sender_id: neighbor_id, body: "Second", created_at: 2.minutes.ago)
+    create(:messaging_message, conversation: busy, sender_id: reader.id, body: "Reader reply", created_at: 1.minute.ago)
+    create(:messaging_message, conversation: quiet, sender_id: reader.id, body: "Anyone there?")
+    ids = [busy.id, quiet.id, empty.id]
+
+    latest = described_class.latest_by_conversation(ids)
+
+    expect(latest.transform_values(&:body)).to eq(busy.id => "Reader reply", quiet.id => "Anyone there?")
+    expect(latest[busy.id]).to eq(busy.messages.last)
+    expect(described_class.unread_counts_by_conversation(ids, reader.id)).to eq(busy.id => 2)
+    expect(described_class.latest_by_conversation([])).to eq({})
+  end
 end

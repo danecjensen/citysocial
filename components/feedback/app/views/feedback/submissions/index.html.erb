@@ -52,6 +52,7 @@
   <div class="space-y-4">
     <% @submissions.each do |submission| %>
       <%= render "submission", submission: submission,
+                               author: @authors[submission.author_id],
                                supported: @supported_submission_ids.include?(submission.id) %>
     <% end %>
   </div>

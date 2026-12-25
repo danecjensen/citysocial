@@ -28,6 +28,23 @@ RSpec.describe Communities::Post, type: :model do
     expect(post.reload.score).to eq(0)
   end
 
+  it "batch-reads one resident's votes across a page of posts" do
+    upvoted = create(:community_post)
+    downvoted = create(:community_post, community: upvoted.community)
+    unvoted = create(:community_post, community: upvoted.community)
+    voter = create(:user)
+    upvoted.cast_vote(voter.id, 1)
+    downvoted.cast_vote(voter.id, -1)
+    comment = Communities::Comment.create!(post: upvoted, author_id: voter.id, body: "Same id space, other type")
+
+    votes = described_class.vote_values_for([upvoted, downvoted, unvoted], voter.id)
+
+    expect(votes).to eq(upvoted.id => 1, downvoted.id => -1)
+    expect(votes.fetch(unvoted.id, 0)).to eq(unvoted.vote_value_for(voter.id))
+    expect(Communities::Comment.vote_values_for([comment], voter.id)).to eq(comment.id => 1)
+    expect(described_class.vote_values_for([upvoted], nil)).to eq({})
+  end
+
   it "publishes communities.post_created" do
     events = []
     PlatformCore::EventBus.subscribe("communities.post_created", ->(_name, payload) { events << payload })

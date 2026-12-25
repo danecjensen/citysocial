@@ -102,6 +102,57 @@ RSpec.describe "Home Feed 2.0", type: :request do
     expect(response.body).to include("Need a ladder this weekend")
   end
 
+  it "marks only the viewer's own reaction and save on the home timeline" do
+    resident = create(:user)
+    neighbor = create(:user)
+    post_record = Feed::PublishPost.call(source: "web", author_id: resident.id, body: "Porch swap Saturday").post
+    Feed::ReactToPost.call(post: post_record, user_id: neighbor.id, kind: "like")
+    Feed::ToggleSave.call(post: post_record, user_id: neighbor.id)
+    Feed::ReactToPost.call(post: post_record, user_id: resident.id, kind: "celebrate")
+    login_as(resident)
+
+    get "/feed"
+
+    page = Capybara.string(response.body)
+    expect(page).to have_css("button[aria-label='React celebrate'][aria-pressed='true']")
+    expect(page).to have_css("button[aria-label='React like'][aria-pressed='false']")
+    expect(page).to have_css("button[aria-pressed='false']", text: "Save")
+    expect(page).to have_text("2 reactions · 1 save")
+  end
+
+  it "renders the home timeline in a flat number of queries as activity and engagement grow" do
+    resident = create(:user)
+    login_as(resident)
+    publish_activity = lambda do |index|
+      post_record = Feed::PublishPost.call(
+        source: "module:events", author_id: nil, external_id: "events.event_ingested:#{index}",
+        title: "A noteworthy local event was added", kind: "event", target_path: "/events", enrich_link: false
+      ).post
+      Feed::ReactToPost.call(post: post_record, user_id: create(:user).id, kind: "like")
+    end
+
+    publish_activity.call(0)
+    few = feed_select_count { get "/feed" }
+
+    (1..5).each { |index| publish_activity.call(index) }
+    many = feed_select_count { get "/feed" }
+
+    expect(response.body).to include("A noteworthy local event was added")
+    expect(many).to eq(few)
+  end
+
+  def feed_select_count(&block)
+    count = 0
+    counter = lambda do |*args|
+      payload = args.last
+      next if payload[:cached] || payload[:name] == "SCHEMA"
+
+      count += 1 if payload[:sql].start_with?("SELECT")
+    end
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
+    count
+  end
+
   it "allows only the author to edit or delete" do
     author = create(:user)
     other = create(:user)
