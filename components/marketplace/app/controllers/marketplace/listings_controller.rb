@@ -6,7 +6,7 @@ module Marketplace
 
     def index
       @category = params[:category].presence
-      @listings = Marketplace::Listing.active_listings
+      @listings = Marketplace::Listing.active_listings.with_attached_photos
       @listings = @listings.search(params[:q]) if params[:q].present?
       @listings = @listings.by_category(@category) if @category
       @listings = sorted(@listings)
@@ -59,7 +59,7 @@ module Marketplace
     end
 
     def mine
-      @listings = Marketplace::Listing.where(author_id: current_user.id).recent
+      @listings = Marketplace::Listing.where(author_id: current_user.id).with_attached_photos.recent
     end
 
     private

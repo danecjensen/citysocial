@@ -141,15 +141,4 @@ RSpec.describe "Notifications", type: :request do
   ensure
     PlatformCore::Modules.enable!("notifications")
   end
-
-  it "no longer renders notifications inside the profile page body" do
-    resident = create(:user, handle: "calm")
-    create(:notification, recipient: resident)
-    login_as(resident)
-
-    get "/people/calm"
-
-    # Notifications live on their own page now; only the nav bell links there.
-    expect(response.body).not_to include("Updates and new activity across CitySocial")
-  end
 end

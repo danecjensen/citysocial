@@ -1,7 +1,11 @@
-<% author ||= post.author %>
+<%# Callers pass the batch-loaded author (nil for system activity), so only fall
+    back to a per-post lookup when no author local was given at all. %>
+<% author = local_assigns.fetch(:author) { post.author } %>
 <% detailed = local_assigns.fetch(:detailed, false) %>
-<% reaction = post.reaction_for(current_user.id) %>
-<% vote = post.poll_vote_for(current_user.id) %>
+<% viewer = local_assigns.fetch(:viewer) { Feed::ViewerState.for([post], current_user.id) } %>
+<% reaction_kind = viewer.reaction_kind(post) %>
+<% voted_option_id = viewer.poll_option_id(post) %>
+<% saved = viewer.saved?(post) %>
 
 <%= render PlatformCore::Ui::CardComponent.new(padded: false) do %>
   <article>
@@ -73,12 +77,12 @@
             <% percentage = total.positive? ? ((option.votes_count.to_f / total) * 100).round : 0 %>
             <div class="flex items-center justify-between gap-3 rounded-md border border-line bg-sunken/50 p-2">
               <%= render PlatformCore::Ui::ButtonComponent.new(
-                    variant: vote&.poll_option_id == option.id ? :primary : :secondary,
+                    variant: voted_option_id == option.id ? :primary : :secondary,
                     size: :sm,
                     href: post_poll_votes_path(post),
                     method: :post,
                     params: { option_id: option.id },
-                    pressed: vote&.poll_option_id == option.id
+                    pressed: voted_option_id == option.id
                   ) do %><%= option.label %><% end %>
               <span class="font-mono text-xs text-ink-muted"><%= percentage %>% · <%= option.votes_count %></span>
             </div>
@@ -100,12 +104,12 @@
       <div class="flex flex-wrap items-center gap-1">
         <% Feed::Reaction::KINDS.each do |kind| %>
           <%= render PlatformCore::Ui::ButtonComponent.new(
-                variant: reaction&.kind == kind ? :primary : :ghost,
+                variant: reaction_kind == kind ? :primary : :ghost,
                 size: :sm,
                 href: post_reaction_path(post),
                 method: :post,
                 params: { kind: kind },
-                pressed: reaction&.kind == kind,
+                pressed: reaction_kind == kind,
                 aria_label: "React #{kind}"
               ) do %><%= { "like" => "♥ Like", "celebrate" => "✦ Celebrate", "helpful" => "✓ Helpful" }.fetch(kind) %><% end %>
         <% end %>
@@ -113,12 +117,12 @@
           <%= pluralize(post.comments_count, "comment") %>
         <% end %>
         <%= render PlatformCore::Ui::ButtonComponent.new(
-              variant: post.saved_by?(current_user.id) ? :primary : :ghost,
+              variant: saved ? :primary : :ghost,
               size: :sm,
               href: post_save_path(post),
-              method: post.saved_by?(current_user.id) ? :delete : :post,
-              pressed: post.saved_by?(current_user.id)
-            ) do %>🔖 <%= post.saved_by?(current_user.id) ? "Saved" : "Save" %><% end %>
+              method: saved ? :delete : :post,
+              pressed: saved
+            ) do %>🔖 <%= saved ? "Saved" : "Save" %><% end %>
         <%= render PlatformCore::Ui::ButtonComponent.new(variant: :ghost, size: :sm, href: post_path(post, anchor: "share")) do %>↗ Share<% end %>
       </div>
       <p class="mt-2 font-mono text-xs text-ink-faint"><%= pluralize(post.reactions_count, "reaction") %> · <%= pluralize(post.saves_count, "save") %></p>

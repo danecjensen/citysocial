@@ -17,6 +17,7 @@ module Feedback
       scope = search(scope) if @query
       @submissions = @sort == "newest" ? scope.recent : scope.most_supported
       @supported_submission_ids = supported_submission_ids(@submissions)
+      @authors = PlatformCore::Graph.users(@submissions.map(&:author_id))
     end
 
     def show

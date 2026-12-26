@@ -9,6 +9,16 @@ module Communities
       has_many :votes, as: :votable, class_name: "Communities::Vote", dependent: :destroy
     end
 
+    class_methods do
+      # Batch counterpart to #vote_value_for for rendering a list:
+      # { votable_id => value } for one resident; unvoted records are absent.
+      def vote_values_for(records, user_id)
+        return {} if user_id.nil? || records.empty?
+
+        Communities::Vote.where(votable: records, user_id: user_id).pluck(:votable_id, :value).to_h
+      end
+    end
+
     # value must be 1 (up) or -1 (down).
     def cast_vote(user_id, value)
       vote = votes.find_or_initialize_by(user_id: user_id)

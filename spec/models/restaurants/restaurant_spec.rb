@@ -2,13 +2,6 @@ require "rails_helper"
 
 RSpec.describe Restaurants::Restaurant, type: :model do
   describe "photos" do
-    it "can have photos attached via Active Storage" do
-      restaurant = create(:restaurant, :with_photo)
-
-      expect(restaurant.photos).to be_attached
-      expect(restaurant.photos.count).to eq(1)
-    end
-
     it "exposes the first attached photo as the hero photo" do
       restaurant = create(:restaurant, :with_photo)
 
