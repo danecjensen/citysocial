@@ -61,8 +61,8 @@ bin/dev                       # server + Tailwind watcher; home redirects to /fe
 - Build Tailwind before running specs. The stylesheet is git-ignored, and
   without it every request spec fails with `Propshaft::MissingAssetError`,
   which looks like a broken app but is only a missing stylesheet.
-- CI runs `bin/verify` on pull requests once the GitHub Actions workflow
-  (added in PR #59) is on `master`.
+- CI (`.github/workflows/verify.yml`) builds Tailwind and runs `bin/verify`
+  on every pull request and on pushes to `master`.
 - Production is the Heroku app `citysocial-app` (atxatx.com). `Procfile`'s
   release phase runs `db:migrate`. Operations, logs, Sentry and PostHog are
   in `docs/operations.md`.
