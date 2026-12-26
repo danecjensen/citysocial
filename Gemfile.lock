@@ -51,6 +51,13 @@ PATH
       rails (~> 7.2)
 
 PATH
+  remote: components/news
+  specs:
+    news (0.1.0)
+      platform_core
+      rails (~> 7.2)
+
+PATH
   remote: components/notifications
   specs:
     notifications (0.1.0)
@@ -563,6 +570,7 @@ DEPENDENCIES
   importmap-rails
   marketplace!
   messaging!
+  news!
   notifications!
   omniauth-google-oauth2 (~> 1.1)
   omniauth-rails_csrf_protection (~> 1.0)

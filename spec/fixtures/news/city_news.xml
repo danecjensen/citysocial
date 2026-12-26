@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>City of Austin News</title>
+    <link>https://www.austintexas.gov/</link>
+    <description>City of Austin News</description>
+    <item>
+      <title>Austin Public Health, Partners to Host HIV Testing Event</title>
+      <link>https://www.austintexas.gov/health/news/austin-public-health-partners-host-hiv-testing-event</link>
+      <description>&lt;p&gt;Free &lt;strong&gt;HIV testing&lt;/strong&gt; on Dec. 1 at the Carver Museum parking lot.&lt;/p&gt;&lt;p&gt;Learn more at https://tracking.example.com/very/long/link&lt;/p&gt;</description>
+      <pubDate>November 25, 2026</pubDate>
+      <dc:creator />
+      <guid isPermaLink="true">https://www.austintexas.gov/148501</guid>
+    </item>
+    <item>
+      <title>Traffic Fatality at 4410 East Riverside Drive</title>
+      <link>https://www.austintexas.gov/police/news/traffic-fatality-4410-east-riverside-drive</link>
+      <description>&lt;p&gt;Police are investigating a crash.&lt;/p&gt;</description>
+      <pubDate>November 24, 2026</pubDate>
+      <guid isPermaLink="true">https://www.austintexas.gov/148471</guid>
+    </item>
+    <item>
+      <title>Library Hours Change for the Holidays</title>
+      <link>https://www.austintexas.gov/news/library-hours-change-holidays</link>
+      <description>Branches close early on Dec. 24.</description>
+      <pubDate>November 20, 2026</pubDate>
+    </item>
+    <item>
+      <title>Item with an unsafe link is skipped</title>
+      <link>javascript:alert(1)</link>
+    </item>
+  </channel>
+</rss>

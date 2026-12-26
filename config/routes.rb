@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  mount News::Engine => "/news"
   mount SharedCalendar::Engine => "/shared_calendar"
   namespace :api do
     namespace :v1 do
