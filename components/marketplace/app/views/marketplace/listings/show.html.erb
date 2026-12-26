@@ -6,13 +6,13 @@
   <div>
     <% if @listing.photos.attached? %>
       <div class="overflow-hidden rounded-lg border border-line bg-sunken">
-        <%= image_tag @listing.photos.first, class: "w-full object-cover", alt: @listing.title %>
+        <%= image_tag main_app.rails_blob_path(@listing.photos.first, only_path: true), class: "w-full object-cover", alt: @listing.title %>
       </div>
       <% if @listing.photos.count > 1 %>
         <div class="mt-3 grid grid-cols-4 gap-2">
           <% @listing.photos.drop(1).each do |photo| %>
             <div class="overflow-hidden rounded-md border border-line bg-sunken">
-              <%= image_tag photo, class: "aspect-square w-full object-cover", alt: @listing.title %>
+              <%= image_tag main_app.rails_blob_path(photo, only_path: true), class: "aspect-square w-full object-cover", alt: @listing.title %>
             </div>
           <% end %>
         </div>

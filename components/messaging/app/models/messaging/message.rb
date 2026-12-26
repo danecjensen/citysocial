@@ -13,6 +13,27 @@ module Messaging
     after_create :update_conversation_activity
     after_create_commit :publish_created
 
+    # { conversation_id => newest message }, matching Conversation#messages.last.
+    def self.latest_by_conversation(conversation_ids)
+      return {} if conversation_ids.empty?
+
+      where(conversation_id: conversation_ids)
+        .select("DISTINCT ON (messaging_messages.conversation_id) messaging_messages.*")
+        .order(:conversation_id, created_at: :desc, id: :desc)
+        .index_by(&:conversation_id)
+    end
+
+    # { conversation_id => unread count } for messages the resident received,
+    # matching Conversation#unread_count_for. Threads with none are absent.
+    def self.unread_counts_by_conversation(conversation_ids, user_id)
+      return {} if conversation_ids.empty?
+
+      where(conversation_id: conversation_ids, read_at: nil)
+        .where.not(sender_id: user_id)
+        .group(:conversation_id)
+        .count
+    end
+
     def sender
       PlatformCore::Graph.user(sender_id)
     end

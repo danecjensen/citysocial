@@ -21,13 +21,13 @@
 <% if @posts.any? %>
   <div class="space-y-3">
     <% @posts.each do |post| %>
-      <% author = post.author %>
+      <% author = @authors[post.author_id] %>
       <%= render PlatformCore::Ui::CardComponent.new do %>
         <div class="flex gap-3">
           <%= render "communities/posts/vote", score: post.score,
                      up_url: upvote_community_post_path(@community, post),
                      down_url: downvote_community_post_path(@community, post),
-                     my_vote: post.vote_value_for(current_user&.id) %>
+                     my_vote: @my_votes.fetch(post.id, 0) %>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
               <% if post.pinned %>

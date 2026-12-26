@@ -54,9 +54,9 @@
 <% if @conversations.any? %>
   <div class="mx-auto max-w-3xl space-y-3">
     <% @conversations.each do |conversation| %>
-      <% other_participant = conversation.other_participant(current_user.id) %>
-      <% last_message = conversation.messages.last %>
-      <% unread_count = conversation.unread_count_for(current_user.id) %>
+      <% other_participant = @other_participants[conversation.other_participant_id(current_user.id)] %>
+      <% last_message = @last_messages[conversation.id] %>
+      <% unread_count = @unread_counts.fetch(conversation.id, 0) %>
       <%= render PlatformCore::Ui::CardComponent.new do %>
         <div class="flex flex-wrap items-center gap-4">
           <% if other_participant %>

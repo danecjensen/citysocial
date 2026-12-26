@@ -1,18 +1,35 @@
 #!/usr/bin/env bash
 # The single source of truth for "is the change done?". The autonomous loop
 # runs this between iterations and stops when it exits 0.
+#
+# packwerk and rubocop need no database, so they run in the background while
+# rspec runs; their output is printed after the suite, in the usual order.
+# Wall time is roughly max(rspec, packwerk + rubocop) instead of the sum.
 set -uo pipefail
 fail=0
+logs="$(mktemp -d)"
+trap 'rm -rf "$logs"' EXIT
+
+( bundle exec packwerk check >"$logs/packwerk.log" 2>&1; echo $? >"$logs/packwerk.status" ) &
+( bundle exec rubocop >"$logs/rubocop.log" 2>&1; echo $? >"$logs/rubocop.status" ) &
 
 echo "== rspec =="
-bin/rails db:test:prepare >/dev/null 2>&1 || true
+# Quiet on success. On failure show why, instead of letting rspec fail later
+# with a less obvious database error.
+if ! bin/rails db:test:prepare >"$logs/db.log" 2>&1; then
+  echo "db:test:prepare failed:"; cat "$logs/db.log"
+fi
 bundle exec rspec || fail=1
 
+wait
+
 echo "== packwerk (module boundaries) =="
-bundle exec packwerk check || fail=1
+cat "$logs/packwerk.log"
+[ "$(cat "$logs/packwerk.status" 2>/dev/null)" = "0" ] || fail=1
 
 echo "== rubocop =="
-bundle exec rubocop || fail=1
+cat "$logs/rubocop.log"
+[ "$(cat "$logs/rubocop.status" 2>/dev/null)" = "0" ] || fail=1
 
 if [ "$fail" -ne 0 ]; then
   echo "VERIFY: FAILED"; exit 1

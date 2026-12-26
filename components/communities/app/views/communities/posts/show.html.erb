@@ -2,7 +2,7 @@
   <%= link_to "← c/#{@community.name}", community_path(@community), class: "font-mono text-xs text-ink-muted hover:text-brand-700" %>
 </div>
 
-<% post_author = @post.author %>
+<% post_author = @authors[@post.author_id] %>
 <%= render PlatformCore::Ui::CardComponent.new do %>
   <div class="flex gap-3">
     <%= render "communities/posts/vote", score: @post.score,
@@ -70,12 +70,12 @@
   <% if @comments.any? %>
     <div class="space-y-3">
       <% @comments.each do |comment| %>
-        <% comment_author = comment.author %>
+        <% comment_author = @authors[comment.author_id] %>
         <div id="comment-<%= comment.id %>" class="flex gap-3 rounded-lg border border-line bg-surface p-4">
           <%= render "communities/posts/vote", score: comment.score,
                      up_url: upvote_community_post_comment_path(@community, @post, comment),
                      down_url: downvote_community_post_comment_path(@community, @post, comment),
-                     my_vote: comment.vote_value_for(current_user&.id) %>
+                     my_vote: @my_comment_votes.fetch(comment.id, 0) %>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 font-mono text-xs text-ink-faint">
               <% if comment_author %>

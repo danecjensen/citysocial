@@ -179,6 +179,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_190000) do
     t.integer "reactions_count", default: 0, null: false
     t.integer "saves_count", default: 0, null: false
     t.index ["author_id", "created_at"], name: "index_feed_posts_on_author_id_and_created_at"
+    t.index ["created_at"], name: "index_feed_posts_on_created_at"
     t.index ["kind"], name: "index_feed_posts_on_kind"
     t.index ["source", "external_id"], name: "index_feed_posts_on_ingestion_identity", unique: true, where: "(external_id IS NOT NULL)"
   end
@@ -361,6 +362,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_25_190000) do
     t.bigint "followed_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["followed_id"], name: "index_platform_core_follows_on_followed_id"
     t.index ["follower_id", "followed_id"], name: "index_platform_core_follows_on_follower_id_and_followed_id", unique: true
   end
 

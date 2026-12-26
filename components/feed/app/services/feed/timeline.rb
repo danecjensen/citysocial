@@ -16,12 +16,12 @@ module Feed
       preload(Feed::Post.joins(:saves).where(feed_saves: { user_id: user_id }).order(created_at: :desc).limit(limit))
     end
 
+    # Only what the card renders. Engagement totals come from counter caches and
+    # the viewer's own reaction/save/vote from Feed::ViewerState, so every
+    # resident's engagement rows are deliberately not loaded here.
     def preload(scope)
       scope.includes(
-        :reactions,
-        :saves,
-        :poll_votes,
-        { poll_options: :poll_votes },
+        :poll_options,
         { photos_attachments: :blob },
         { preview_image_attachment: :blob }
       )
