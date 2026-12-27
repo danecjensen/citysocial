@@ -24,6 +24,8 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 - Public data only. Respect each source's terms; fetch over https with
   `News::HttpFetch` (honest User-Agent, timeouts, size cap).
 - `News::FrontPage.latest` is the read-only API for other modules.
+- `News::HomeStripComponent` is the home feed's "Today in Austin" strip,
+  registered with `PlatformCore::HomePanels` in `lib/news/engine.rb`.
 
 ## UI (shared design system)
 - Build views from `PlatformCore::Ui::*` components (Button, Card, Table,

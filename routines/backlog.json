@@ -10,8 +10,32 @@
     "Editing the @theme design tokens or the standalone Tailwind build config"
   ],
   "check_command": "bin/verify",
-  "next_id": 37,
+  "next_id": 43,
   "items": [
+    {
+      "id": "F-039",
+      "title": "Schedule the news sync daily",
+      "problem": "Nothing in the repo runs news:sync, so the paper goes stale unless someone runs it by hand.",
+      "evidence": "LOOP.md newsroom backlog: \"Schedule the news sync daily (Sidekiq-cron or Heroku Scheduler running `bin/rails news:sync`) and report counts in the run log\"; Procfile has only web and release.",
+      "northstar_fit": "A daily paper only works if it is fresh every day.",
+      "acceptance": [
+        "news:sync runs once a day in production",
+        "Each run logs created/updated/unchanged/failed counts"
+      ],
+      "impact": 5,
+      "effort": 1,
+      "confidence": 0.9,
+      "score": 4.5,
+      "status": "blocked",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-27",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "daily-sync",
+      "notes": "needs-human-approval: Sidekiq-cron is a new dependency and Heroku Scheduler is deploy configuration, both hard walls. The rake task already prints counts, so Dane only needs to add a daily Heroku Scheduler job running `bin/rails news:sync`."
+    },
     {
       "id": "F-017",
       "title": "Feedback 'Support' toggle emits aria-pressed",
@@ -31,6 +55,32 @@
       "attempts": 1,
       "created": "2026-08-05",
       "pr": "https://github.com/danecjensen/citysocial/pull/19"
+    },
+    {
+      "id": "F-040",
+      "title": "Show a Today in Austin strip on the home feed",
+      "problem": "The home page redirects to the feed, which shows no news, so residents only see the Austin paper if they open the News tab.",
+      "evidence": "LOOP.md newsroom backlog: \"Put the latest three stories at the top of the home feed as a \\\"Today in Austin\\\" strip, via the news module's public API\"; News::FrontPage.latest has no caller.",
+      "northstar_fit": "Puts what the city is deciding on the first screen residents see, the core of the newspaper focus.",
+      "acceptance": [
+        "The three newest stories appear above the composer, newest first, with section and date",
+        "Each headline opens its story page and the strip links to /news",
+        "Nothing renders before the first sync, in the Saved view, or when the news module is off",
+        "Feed and news never reference each other; Packwerk passes"
+      ],
+      "impact": 5,
+      "effort": 2,
+      "confidence": 0.9,
+      "score": 2.25,
+      "status": "in_progress",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2026-12-27",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "home-strip",
+      "notes": "Uses a new PlatformCore::HomePanels registry, mirroring ProfilePanels."
     },
     {
       "id": "F-009",
@@ -180,6 +230,58 @@
       "pr": "https://github.com/danecjensen/citysocial/pull/13"
     },
     {
+      "id": "F-041",
+      "title": "Give council topics their own section pages",
+      "problem": "Topics are only a query-param filter on the front page, with no section page a resident can bookmark or share.",
+      "evidence": "LOOP.md newsroom backlog: \"Topic sections from council tags (Housing, Transportation, Parks, Public Safety) with their own pages\"",
+      "northstar_fit": "Lets residents go straight to the city decisions they care about, a step toward make-your-own-paper.",
+      "acceptance": [
+        "Each named section has its own URL and heading",
+        "Sections map from the existing council tags without a migration",
+        "A section with no stories shows an EmptyState",
+        "Request specs cover a populated, empty and unknown section"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "confidence": 0.85,
+      "score": 1.7,
+      "status": "ready",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-27",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "topic-sections",
+      "notes": ""
+    },
+    {
+      "id": "F-042",
+      "title": "Publish a This week at City Hall digest page",
+      "problem": "There is no single page that sums up a week of council activity.",
+      "evidence": "LOOP.md newsroom backlog: \"A weekly \\\"This week at City Hall\\\" digest page generated from the week's stories\"",
+      "northstar_fit": "Helps residents catch up on city decisions quickly without following the site daily.",
+      "acceptance": [
+        "A page lists the City Hall stories of one Austin-time week, grouped by topic",
+        "Residents can move to the previous week",
+        "A week with no stories shows an EmptyState",
+        "No migration"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "confidence": 0.8,
+      "score": 1.6,
+      "status": "ready",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-27",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "weekly-digest",
+      "notes": ""
+    },
+    {
       "id": "F-018",
       "title": "Batch-load notification actors to remove the inbox N+1",
       "problem": "The notifications inbox resolved each row's actor with a separate PlatformCore::Graph.user query, an N+1 scaling with inbox size.",
@@ -240,6 +342,32 @@
       "attempts": 1,
       "created": "2026-08-04",
       "pr": "https://github.com/danecjensen/citysocial/pull/1"
+    },
+    {
+      "id": "F-022",
+      "title": "Share public events through a reusable capability",
+      "problem": "Residents who discover a CitySocial event have no reliable way to send its canonical page into the chats where local plans already happen.",
+      "evidence": "Research PR #28, R-009 (grader 10/10); components/events/app/views/events/events/show.html.erb already groups public ticket and calendar actions, while shared UI lives under components/platform_core/app/public/platform_core/ui/.",
+      "acceptance": [
+        "A public PlatformCore::Ui::ShareComponent accepts a title and canonical URL, composes shared buttons, and always renders a Copy link action",
+        "A Stimulus controller reveals a separate native Share action only when navigator.share is supported and keeps copy fallback usable after cancel, permission, or API failures",
+        "Accessible live status reports copy/share success or failure",
+        "Event detail shares event_url(@event), never the external ticket/source URL, while ticket and calendar actions remain unchanged",
+        "The design catalog plus component and request specs document and cover the capability without adding a dependency"
+      ],
+      "impact": 4,
+      "effort": 3,
+      "confidence": 1.0,
+      "score": 1.333,
+      "status": "done",
+      "origin": "research",
+      "attempts": 1,
+      "created": "2026-08-07",
+      "pr": "https://github.com/danecjensen/citysocial/pull/29",
+      "kind": "app_wide_capability",
+      "product_family": "sharing",
+      "milestone": "public-event-sharing",
+      "notes": "Capability lane: shared canonical copy/native sharing with Events as the first public consumer. R-009 remains on open research-only PR #28, so this run did not edit that concurrent branch. F-021 is reserved by open PR #26. Verification incomplete only because PostgreSQL and screenshot tooling were environment-blocked."
     },
     {
       "id": "F-003",
@@ -423,15 +551,15 @@
       "effort": 1,
       "confidence": 0.9,
       "score": 0.9,
-      "status": "ready",
+      "status": "done",
       "origin": "auto",
       "attempts": 0,
       "created": "2026-08-07",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/59",
       "kind": "module_feature",
       "product_family": "feedback",
       "milestone": "board-performance",
-      "notes": "Below the 1.0 schedule threshold; depends on F-018's Graph.users batch. Grounded but low-value."
+      "notes": "Below the 1.0 schedule threshold; depends on F-018's Graph.users batch. Grounded but low-value. Reconciled 2026-12-27: already on master via PR #59."
     },
     {
       "id": "F-015",
@@ -470,15 +598,15 @@
       "effort": 3,
       "confidence": 0.8,
       "score": 0.8,
-      "status": "ready",
+      "status": "done",
       "origin": "auto",
       "attempts": 0,
       "created": "2026-08-07",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/59",
       "kind": "module_product",
       "product_family": "messaging",
       "milestone": "inbox-performance",
-      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold."
+      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold. Reconciled 2026-12-27: already on master via PR #59."
     },
     {
       "id": "F-016",
@@ -503,77 +631,6 @@
       "product_family": "messaging",
       "milestone": "contextual-entry-points",
       "notes": "Product lane milestone 3: Marketplace listings and community posts now open a context-preserving private compose flow; Messaging stores only a validated internal path and public label, then renders the backlink without reading sibling models."
-    },
-    {
-      "id": "F-014",
-      "title": "Batch-load the viewer's votes on the community post list",
-      "problem": "Rendering the community post list calls vote_value_for(current_user.id) once per post/comment, issuing one communities_votes lookup per row.",
-      "evidence": "components/communities/app/views/communities/communities/show.html.erb:30 and posts/show.html.erb:11,56 — each vote_value_for runs a separate SELECT inside the loop (introduced with F-004).",
-      "acceptance": [
-        "Viewer's votes for a page load in a single query passed into the vote partial",
-        "Rendered vote highlighting unchanged from F-004",
-        "Spec asserts vote query count does not grow with rows"
-      ],
-      "impact": 2,
-      "effort": 2,
-      "confidence": 0.75,
-      "score": 0.75,
-      "status": "ready",
-      "origin": "auto",
-      "attempts": 0,
-      "created": "2026-08-05",
-      "pr": null,
-      "notes": "Below the 1.0 schedule threshold; grounded but low-value (one indexed lookup per row)."
-    },
-    {
-      "id": "F-006",
-      "title": "Semantic <time> timestamps with exact-date tooltips",
-      "problem": "Relative timestamps render as plain text with no machine-readable datetime and no hover-to-see-exact-date.",
-      "evidence": "feed/posts/index.html.erb:10, communities/communities/show.html.erb:38, communities/posts/show.html.erb:14,52, marketplace/listings/show.html.erb:45 — 'X ago' rendered as bare text, no <time datetime title>.",
-      "acceptance": [
-        "Relative timestamps wrap a <time datetime=...> element with a title showing the exact date/time",
-        "Rendered text unchanged",
-        "Spec on at least one surface"
-      ],
-      "impact": 2,
-      "effort": 3,
-      "confidence": 0.7,
-      "score": 0.47,
-      "status": "ready",
-      "origin": "auto",
-      "attempts": 0,
-      "created": "2026-08-05",
-      "pr": null,
-      "kind": "module_product",
-      "product_family": "messaging",
-      "milestone": "inbox-performance",
-      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold."
-    },
-    {
-      "id": "F-022",
-      "title": "Share public events through a reusable capability",
-      "problem": "Residents who discover a CitySocial event have no reliable way to send its canonical page into the chats where local plans already happen.",
-      "evidence": "Research PR #28, R-009 (grader 10/10); components/events/app/views/events/events/show.html.erb already groups public ticket and calendar actions, while shared UI lives under components/platform_core/app/public/platform_core/ui/.",
-      "acceptance": [
-        "A public PlatformCore::Ui::ShareComponent accepts a title and canonical URL, composes shared buttons, and always renders a Copy link action",
-        "A Stimulus controller reveals a separate native Share action only when navigator.share is supported and keeps copy fallback usable after cancel, permission, or API failures",
-        "Accessible live status reports copy/share success or failure",
-        "Event detail shares event_url(@event), never the external ticket/source URL, while ticket and calendar actions remain unchanged",
-        "The design catalog plus component and request specs document and cover the capability without adding a dependency"
-      ],
-      "impact": 4,
-      "effort": 3,
-      "confidence": 1.0,
-      "score": 1.333,
-      "status": "done",
-      "origin": "research",
-      "attempts": 1,
-      "created": "2026-08-07",
-      "pr": "https://github.com/danecjensen/citysocial/pull/29",
-      "kind": "app_wide_capability",
-      "product_family": "sharing",
-      "milestone": "public-event-sharing",
-      "notes": "Capability lane: shared canonical copy/native sharing with Events as the first public consumer. R-009 remains on open research-only PR #28, so this run did not edit that concurrent branch. F-021 is reserved by open PR #26. Verification incomplete only because PostgreSQL and screenshot tooling were environment-blocked."
     },
     {
       "id": "F-023",
@@ -601,6 +658,52 @@
       "product_family": "pickup_sports",
       "milestone": "roster-first-mvp",
       "notes": "Product lane milestone 1. Persona: Austin newcomer or casual player. Job: know a suitable game has a real spot and viable roster before traveling. Loop: host posts -> residents discover and join -> capacity/waitlist changes are visible and promotion events are notification-ready -> residents commit or leave early. Follow-ups: attendance closeout, recurring games, Notifications delivery, and reliability signals."
+    },
+    {
+      "id": "F-014",
+      "title": "Batch-load the viewer's votes on the community post list",
+      "problem": "Rendering the community post list calls vote_value_for(current_user.id) once per post/comment, issuing one communities_votes lookup per row.",
+      "evidence": "components/communities/app/views/communities/communities/show.html.erb:30 and posts/show.html.erb:11,56 — each vote_value_for runs a separate SELECT inside the loop (introduced with F-004).",
+      "acceptance": [
+        "Viewer's votes for a page load in a single query passed into the vote partial",
+        "Rendered vote highlighting unchanged from F-004",
+        "Spec asserts vote query count does not grow with rows"
+      ],
+      "impact": 2,
+      "effort": 2,
+      "confidence": 0.75,
+      "score": 0.75,
+      "status": "done",
+      "origin": "auto",
+      "attempts": 0,
+      "created": "2026-08-05",
+      "pr": "https://github.com/danecjensen/citysocial/pull/59",
+      "notes": "Below the 1.0 schedule threshold; grounded but low-value (one indexed lookup per row). Reconciled 2026-12-27: already on master via PR #59."
+    },
+    {
+      "id": "F-006",
+      "title": "Semantic <time> timestamps with exact-date tooltips",
+      "problem": "Relative timestamps render as plain text with no machine-readable datetime and no hover-to-see-exact-date.",
+      "evidence": "feed/posts/index.html.erb:10, communities/communities/show.html.erb:38, communities/posts/show.html.erb:14,52, marketplace/listings/show.html.erb:45 — 'X ago' rendered as bare text, no <time datetime title>.",
+      "acceptance": [
+        "Relative timestamps wrap a <time datetime=...> element with a title showing the exact date/time",
+        "Rendered text unchanged",
+        "Spec on at least one surface"
+      ],
+      "impact": 2,
+      "effort": 3,
+      "confidence": 0.7,
+      "score": 0.47,
+      "status": "ready",
+      "origin": "auto",
+      "attempts": 0,
+      "created": "2026-08-05",
+      "pr": null,
+      "kind": "module_product",
+      "product_family": "messaging",
+      "milestone": "inbox-performance",
+      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold.",
+      "northstar_fit": "weak: clearer dates are accessibility polish, not a step toward the newspaper."
     }
   ]
 }
