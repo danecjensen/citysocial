@@ -1,0 +1,24 @@
+<%# Local: story, optional lead (bool) %>
+<% lead = local_assigns.fetch(:lead, false) %>
+<article class="<%= lead ? "rounded-lg border border-line bg-surface p-6 shadow-card" : "border-b border-line py-4 last:border-b-0" %>">
+  <div class="flex flex-wrap items-center gap-2">
+    <%= render PlatformCore::Ui::BadgeComponent.new(variant: story.section == "city_hall" ? :brand : :neutral) do %><%= story.section_label %><% end %>
+    <% if story.details["kind"].present? %>
+      <span class="font-mono text-xs text-ink-faint"><%= story.details["kind"] %></span>
+    <% end %>
+    <span class="font-mono text-xs text-ink-faint">· <%= story.published_on.strftime("%b %-d, %Y") %></span>
+  </div>
+  <h2 class="<%= lead ? "mt-3 font-display text-2xl font-black leading-tight text-ink" : "mt-2 font-display text-base font-bold leading-snug text-ink" %>">
+    <%= link_to story.headline, story_path(story), class: "hover:text-brand-700" %>
+  </h2>
+  <% if story.summary.present? %>
+    <p class="<%= lead ? "mt-3 text-base leading-relaxed text-ink-muted" : "mt-1 line-clamp-2 text-sm leading-snug text-ink-muted" %>"><%= story.summary %></p>
+  <% end %>
+  <% if story.topics.any? %>
+    <div class="mt-2 flex flex-wrap gap-1">
+      <% story.topics.first(4).each do |topic| %>
+        <%= link_to topic, root_path(topic: topic), class: "rounded-xs bg-sunken px-2 py-0.5 text-xs font-semibold text-ink-muted hover:text-brand-700" %>
+      <% end %>
+    </div>
+  <% end %>
+</article>

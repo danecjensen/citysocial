@@ -1,0 +1,40 @@
+[
+  {
+    "status": "Open",
+    "agenda_date": "2025-06-05T00:00:00.000",
+    "item_number": "041",
+    "request_number": "20250605-041",
+    "request_type": "Resolution",
+    "posting_language": "Approve a resolution directing the City Manager to work with parks nonprofit partners on <b>partnership agreements</b> for parkland stewardship.",
+    "lead_dept": "Austin Parks and Recreation",
+    "sponsor": "Council Member Example One",
+    "co_sponsor": "Council Member Example Two",
+    "tags": "Parkland, Equity",
+    "attachments": { "url": "http://austintexas.gov/department/city-council/2025/20250605-reg.htm#041" },
+    "item_type": "Item",
+    "current_status": "The department continues to partner with nonprofits and is drafting agreements with the Law Department. See https://example.org/tracking?id=123 for details.",
+    "current_status_updated": "2026-12-20T18:29:16.000"
+  },
+  {
+    "status": "Closed",
+    "agenda_date": "2024-09-03T00:00:00.000",
+    "item_number": "044",
+    "request_number": "20240903-044",
+    "request_type": "Ordinance",
+    "posting_language": "Approve an ordinance amending City Code Title 25 relating to housing near transit corridors.",
+    "lead_dept": "Austin Housing",
+    "sponsor": "Council Member Example Three",
+    "tags": "Housing; Transportation",
+    "attachments": { "url": "https://www.austintexas.gov/council/2024/20240903-reg#044" },
+    "item_type": "Item",
+    "current_status": "Memo sent to Mayor and Council.",
+    "current_status_updated": "2026-12-18T09:00:00.000"
+  },
+  {
+    "status": "Open",
+    "agenda_date": "2024-03-07T00:00:00.000",
+    "request_type": "Resolution",
+    "posting_language": "A row with no request number is skipped.",
+    "current_status_updated": "2026-12-01T09:00:00.000"
+  }
+]

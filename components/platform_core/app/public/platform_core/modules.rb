@@ -14,6 +14,7 @@ module PlatformCore
 
     CATALOG = [
       { key: "feed",         label: "Feed",         path: "/feed",         nav: true },
+      { key: "news",         label: "News",         path: "/news",         nav: true },
       { key: "restaurants",  label: "Restaurants",  path: "/restaurants",  nav: true },
       { key: "communities",  label: "Communities",  path: "/communities",  nav: true },
       { key: "marketplace",  label: "Marketplace",  path: "/marketplace",  nav: true },
@@ -28,7 +29,7 @@ module PlatformCore
     # The only modules that earn a top-level pill in the nav bar, in this exact
     # display order. Every other nav module lives behind the hamburger "More"
     # menu (see primary_nav_modules / secondary_nav_modules).
-    PRIMARY_NAV_KEYS = %w[feed events restaurants].freeze
+    PRIMARY_NAV_KEYS = %w[feed news events restaurants].freeze
 
     def all
       flags = flags_by_key
