@@ -372,7 +372,7 @@ Learnings:
 
 ## 2026-12-28 13:08 — F-041
 Outcome: shipped
-PR: PR_URL
+PR: https://github.com/danecjensen/citysocial/pull/62
 Changed: components/news/app/models/news/{topic_section,story}.rb, components/news/app/controllers/news/topic_sections_controller.rb, components/news/app/views/news/{topic_sections,stories}, components/news/config/routes.rb, spec/requests/news_topic_sections_spec.rb, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
 North Star: Lets residents go straight to the city decisions they care about, a step toward make-your-own-paper.
 Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty. F-039 to F-042 were queued in open PR #61, so this run took F-041 from there; F-039 (daily sync) is still blocked on Dane. 1b skipped: LOOP.md's newsroom backlog already supplied the next item.
