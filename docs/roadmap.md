@@ -4,7 +4,8 @@
 - news: the Austin newspaper at /news. Daily `news:sync` pulls City of Austin
   Council follow-ups (open data CIUR, dataset sich-49ay) into a City Hall
   section and the city's news release RSS into Around Town; lead story, topic
-  filters from council tags, story pages with public facts and a source link,
+  filters from council tags, section pages for Housing, Transportation, Parks and
+  Public Safety at `/news/topics/<slug>`, story pages with public facts and a source link,
   and a `News::FrontPage.latest` public API. Next steps live in LOOP.md.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to

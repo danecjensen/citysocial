@@ -56,7 +56,7 @@ Items marked *(needs news module)* depend on the `news` module landing first.
       `bin/rails news:sync`) and report counts in the run log *(needs news module)*
 - [ ] Put the latest three stories at the top of the home feed as a "Today in
       Austin" strip, via the news module's public API *(needs news module)*
-- [ ] Topic sections from council tags (Housing, Transportation, Parks,
+- [x] Topic sections from council tags (Housing, Transportation, Parks,
       Public Safety) with their own pages *(needs news module)*
 - [ ] Council meeting pages: one story per upcoming regular meeting, built from
       the city's posted agenda, listing the items residents will care about

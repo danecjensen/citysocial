@@ -10,7 +10,7 @@
     "Editing the @theme design tokens or the standalone Tailwind build config"
   ],
   "check_command": "bin/verify",
-  "next_id": 37,
+  "next_id": 43,
   "items": [
     {
       "id": "F-017",
@@ -178,6 +178,32 @@
       "attempts": 1,
       "created": "2026-08-05",
       "pr": "https://github.com/danecjensen/citysocial/pull/13"
+    },
+    {
+      "id": "F-041",
+      "title": "Give council topics their own section pages",
+      "problem": "Topics are only a query-param filter on the front page, with no section page a resident can bookmark or share.",
+      "evidence": "LOOP.md newsroom backlog: \"Topic sections from council tags (Housing, Transportation, Parks, Public Safety) with their own pages\"",
+      "northstar_fit": "Lets residents go straight to the city decisions they care about, a step toward make-your-own-paper.",
+      "acceptance": [
+        "Each named section has its own URL and heading",
+        "Sections map from the existing council tags without a migration",
+        "A section with no stories shows an EmptyState",
+        "Request specs cover a populated, empty and unknown section"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "confidence": 0.85,
+      "score": 1.7,
+      "status": "done",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2026-12-27",
+      "pr": "PR_URL",
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "topic-sections",
+      "notes": "Queued in PR #61. Sections are defined in News::TopicSection. Only about 8 of the newest 50 council items carry tags, so sections start small."
     },
     {
       "id": "F-018",

@@ -27,6 +27,8 @@ module News
     scope :in_section, ->(key) { where(section: key) }
     scope :tagged, ->(topic) { where("? = ANY (topics)", topic) }
 
+    scope :tagged_any, ->(topics) { where("topics && ARRAY[?]::varchar[]", topics) }
+
     # Inserts a new story or refreshes the existing one for the same
     # (source, external_id). Returns :created, :updated or :unchanged.
     def self.upsert_from!(attrs)

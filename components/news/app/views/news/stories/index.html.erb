@@ -8,6 +8,8 @@
   <% end %>
 <% end %>
 
+<%= render "news/topic_sections/nav", current: nil %>
+
 <% if @topics.any? %>
   <nav aria-label="Topics" class="mb-6 flex flex-wrap gap-2">
     <% @topics.each do |topic| %>

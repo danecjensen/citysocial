@@ -369,3 +369,13 @@ Notes: Master GREEN on arrival (220 examples). 1a: DanesIdeas Inbox empty. No fr
 Learnings:
 - CRITICAL git gotcha: this fresh clone booted on a DETACHED HEAD that was AHEAD of the local `master` ref (b575592 vs stale 7423bdb — several merged PRs, incl. F-010, missing from local master). `git checkout -B <branch> master` silently based the branch on the stale ref and reverted files. Always `git fetch origin master` and branch off `origin/master`, never the local `master` ref. Verified via reflog + `git merge-base --is-ancestor`.
 - ActiveSupport::Notifications query-count helper must take an explicit `&block` and pass it to `.subscribed(callback, "sql.active_record", &block)` — the `{ yield }` form trips RuboCop Style/ExplicitBlockArgument.
+
+## 2026-12-28 13:08 — F-041
+Outcome: shipped
+PR: PR_URL
+Changed: components/news/app/models/news/{topic_section,story}.rb, components/news/app/controllers/news/topic_sections_controller.rb, components/news/app/views/news/{topic_sections,stories}, components/news/config/routes.rb, spec/requests/news_topic_sections_spec.rb, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Lets residents go straight to the city decisions they care about, a step toward make-your-own-paper.
+Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty. F-039 to F-042 were queued in open PR #61, so this run took F-041 from there; F-039 (daily sync) is still blocked on Dane. 1b skipped: LOOP.md's newsroom backlog already supplied the next item.
+Learnings:
+- Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
+- The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
