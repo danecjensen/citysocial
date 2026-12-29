@@ -369,3 +369,12 @@ Notes: Master GREEN on arrival (220 examples). 1a: DanesIdeas Inbox empty. No fr
 Learnings:
 - CRITICAL git gotcha: this fresh clone booted on a DETACHED HEAD that was AHEAD of the local `master` ref (b575592 vs stale 7423bdb — several merged PRs, incl. F-010, missing from local master). `git checkout -B <branch> master` silently based the branch on the stale ref and reverted files. Always `git fetch origin master` and branch off `origin/master`, never the local `master` ref. Verified via reflog + `git merge-base --is-ancestor`.
 - ActiveSupport::Notifications query-count helper must take an explicit `&block` and pass it to `.subscribed(callback, "sql.active_record", &block)` — the `{ yield }` form trips RuboCop Style/ExplicitBlockArgument.
+
+## 2026-12-29 13:08 — F-043
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/63
+Changed: components/news/app/models/news/{agenda_item,story}.rb, components/news/app/models/news/sources/council_meetings.rb, components/news/app/public/news/sync.rb, components/news/app/controllers/news/stories_controller.rb, components/news/app/views/news/stories, spec/{fixtures,models,requests}, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Shows residents what the city is deciding while they can still speak up, the core of the newspaper focus.
+Notes: Master green on arrival (401 examples). DanesIdeas Inbox empty. F-039 (daily sync) is still blocked on Dane; F-040 and F-041 are in open PRs #61 and #62. Took the next unticked newsroom item. This makes 6 open claude/* PRs, so the next run stops at the circuit breaker until some are merged or closed.
+Learnings:
+- The City Clerk's /council/meetings page links each meeting as /council/YYYY/YYYYMMDD-<type> (reg, wrk, spec); every agenda item has a #NNN anchor and dated backup documents.

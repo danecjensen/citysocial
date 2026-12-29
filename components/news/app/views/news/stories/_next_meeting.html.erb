@@ -1,0 +1,10 @@
+<%# Local: story (an upcoming Council meeting) %>
+<section aria-labelledby="next-meeting-heading" class="mb-8">
+  <%= render PlatformCore::Ui::CardComponent.new do %>
+    <h2 id="next-meeting-heading" class="text-xs font-bold uppercase tracking-wider text-ink-faint">Next Council meeting</h2>
+    <p class="mt-1 font-display text-lg font-black text-ink">
+      <%= link_to story.council_date.strftime("%A, %B %-d"), story_path(story), class: "hover:text-brand-700" %>
+    </p>
+    <p class="mt-1 text-sm text-ink-muted"><%= story.summary %></p>
+  <% end %>
+</section>

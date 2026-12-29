@@ -17,6 +17,7 @@ module News
       @city_hall = scope.in_section("city_hall").where.not(id: @lead&.id).limit(PER_SECTION)
       @around_town = scope.where.not(section: "city_hall").where.not(id: @lead&.id).limit(PER_SECTION)
       @topics = News::Story.top_topics
+      @next_meeting = News::Story.next_council_meeting unless @section || @topic
     end
 
     def show

@@ -20,6 +20,8 @@
     </div>
   <% end %>
 
+  <% if @story.agenda_by_kind.any? %><%= render "news/stories/agenda", story: @story %><% end %>
+
   <div class="mt-6 flex flex-wrap items-center gap-3">
     <%= render PlatformCore::Ui::ButtonComponent.new(variant: :primary, href: @story.url) do %>Read it at the source<% end %>
     <% if @story.details["data_url"].present? %>
