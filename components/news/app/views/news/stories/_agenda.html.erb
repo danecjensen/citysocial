@@ -1,0 +1,34 @@
+<%# Local: story (a Council meeting with agenda items) %>
+<% shown = story.agenda_by_kind.values.sum(&:size) %>
+<% rest = story.details["agenda_count"].to_i - shown %>
+<div class="mt-8">
+  <% if story.upcoming? %>
+    <p class="text-sm text-ink-muted">
+      Want a say?
+      <%= link_to "How to speak at a Council meeting", "https://www.austintexas.gov/services/participate-city-council-meeting", class: "font-semibold text-brand-700 hover:underline" %>
+    </p>
+  <% else %>
+    <p class="text-sm text-ink-muted">This meeting has already happened. The source page has the results.</p>
+  <% end %>
+
+  <% story.agenda_by_kind.each do |kind, items| %>
+    <section aria-labelledby="agenda-<%= kind %>" class="mt-6">
+      <h2 id="agenda-<%= kind %>" class="font-display text-lg font-black text-ink"><%= News::AgendaItem::KINDS.fetch(kind) %></h2>
+      <ul class="mt-2">
+        <% items.each do |item| %>
+          <li class="border-b border-line py-3 last:border-b-0">
+            <span class="font-mono text-xs text-ink-faint">Item <%= item["number"] %><% if item["amount"] %> · names <%= number_to_currency(item["amount"], precision: 0) %><% end %></span>
+            <%= link_to item["title"], item["url"], class: "mt-0.5 block break-words text-sm leading-snug text-ink hover:text-brand-700" %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <% if rest.positive? %>
+    <p class="mt-4 text-sm text-ink-muted">
+      Plus <%= pluralize(rest, "more item") %>, such as contracts, appointments and fee waivers, on the
+      <%= link_to "full agenda", story.url, class: "font-semibold text-brand-700 hover:underline" %>.
+    </p>
+  <% end %>
+</div>

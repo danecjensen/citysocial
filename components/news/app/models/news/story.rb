@@ -45,6 +45,28 @@ module News
         .group("topic").order(Arel.sql("COUNT(*) DESC, topic ASC")).limit(limit).pluck("topic")
     end
 
+    # The soonest Council meeting from today on whose agenda is posted, or nil.
+    def self.next_council_meeting
+      where(source: News::Sources::CouncilMeetings::KEY)
+        .where("details->>'council_date' >= ?", Time.current.in_time_zone(TIME_ZONE).to_date.iso8601)
+        .order(Arel.sql("details->>'council_date'")).first
+    end
+
+    def council_date
+      details["council_date"]&.to_date
+    end
+
+    def upcoming?
+      council_date.present? && council_date >= Time.current.in_time_zone(TIME_ZONE).to_date
+    end
+
+    # Agenda items worth a resident's attention, grouped by News::AgendaItem
+    # kind in display order. Empty for anything but a Council meeting.
+    def agenda_by_kind
+      items = Array(details["agenda"]).group_by { |item| item["kind"] }
+      News::AgendaItem::KINDS.keys.filter_map { |kind| [kind, items[kind]] if items[kind] }.to_h
+    end
+
     def section_label
       SECTIONS.fetch(section)
     end

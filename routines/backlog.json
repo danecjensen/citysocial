@@ -10,7 +10,7 @@
     "Editing the @theme design tokens or the standalone Tailwind build config"
   ],
   "check_command": "bin/verify",
-  "next_id": 37,
+  "next_id": 44,
   "items": [
     {
       "id": "F-017",
@@ -178,6 +178,33 @@
       "attempts": 1,
       "created": "2026-08-05",
       "pr": "https://github.com/danecjensen/citysocial/pull/13"
+    },
+    {
+      "id": "F-043",
+      "title": "Publish a story for each regular Council meeting from its posted agenda",
+      "problem": "The paper covers what happened after Council votes, but nothing tells residents what Council is about to decide.",
+      "evidence": "LOOP.md newsroom backlog: \"Council meeting pages: one story per upcoming regular meeting, built from the city's posted agenda, listing the items residents will care about\"",
+      "northstar_fit": "Shows residents what the city is deciding while they can still speak up, the core of the newspaper focus.",
+      "acceptance": [
+        "Each regular meeting with a posted agenda has one story, and re-syncing does not duplicate or change it",
+        "The story lists hearings, zoning cases, policy and $10M+ items, each linked to the city's page, and counts the rest",
+        "The front page points to the next upcoming meeting and shows nothing when there is none",
+        "A failing meeting page does not stop the rest of the sync",
+        "No migration; the parser is tested against saved fixtures"
+      ],
+      "impact": 5,
+      "effort": 3,
+      "confidence": 0.85,
+      "score": 1.42,
+      "status": "done",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2026-12-29",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "council-meetings",
+      "notes": "F-039 to F-042 are reserved by open PRs #61 and #62. No meeting was upcoming on 2026-12-29, so the live 'Next Scheduled Meeting' markup is unconfirmed."
     },
     {
       "id": "F-018",
