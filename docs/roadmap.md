@@ -6,7 +6,9 @@
   section and the city's news release RSS into Around Town; lead story, topic
   filters from council tags, section pages for Housing, Transportation, Parks and
   Public Safety at `/news/topics/<slug>`, story pages with public facts and a source link,
-  and a `News::FrontPage.latest` public API. Next steps live in LOOP.md.
+  and a `News::FrontPage.latest` public API. The newest three headlines lead the
+  home feed as "Today in Austin" through the kernel's `HomePanels` registry.
+  Next steps live in LOOP.md.
 - news Council meetings: one story per regular meeting from the City Clerk's
   posted agenda, listing hearings, zoning cases, policy and $10M+ items, with a
   "Next Council meeting" card on the front page.

@@ -135,7 +135,8 @@
       "kind": "module_product",
       "product_family": "messaging",
       "milestone": "inbox-performance",
-      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold."
+      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold.",
+      "northstar_fit": "weak: clearer dates are accessibility polish, not a step toward the newspaper."
     },
     {
       "id": "F-007",
@@ -324,12 +325,12 @@
       "effort": 2,
       "confidence": 0.75,
       "score": 0.75,
-      "status": "ready",
+      "status": "done",
       "origin": "auto",
       "attempts": 0,
       "created": "2026-08-05",
-      "pr": null,
-      "notes": "Below the 1.0 schedule threshold; grounded but low-value (one indexed lookup per row)."
+      "pr": "https://github.com/danecjensen/citysocial/pull/59",
+      "notes": "Below the 1.0 schedule threshold; grounded but low-value (one indexed lookup per row). Reconciled 2026-12-27: already on master via PR #59."
     },
     {
       "id": "F-015",
@@ -437,15 +438,15 @@
       "effort": 1,
       "confidence": 0.9,
       "score": 0.9,
-      "status": "ready",
+      "status": "done",
       "origin": "auto",
       "attempts": 0,
       "created": "2026-08-07",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/59",
       "kind": "module_feature",
       "product_family": "feedback",
       "milestone": "board-performance",
-      "notes": "Below the 1.0 schedule threshold; depends on F-018's Graph.users batch. Grounded but low-value."
+      "notes": "Below the 1.0 schedule threshold; depends on F-018's Graph.users batch. Grounded but low-value. Reconciled 2026-12-27: already on master via PR #59."
     },
     {
       "id": "F-020",
@@ -461,15 +462,15 @@
       "effort": 3,
       "confidence": 0.8,
       "score": 0.8,
-      "status": "ready",
+      "status": "done",
       "origin": "auto",
       "attempts": 0,
       "created": "2026-08-07",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/59",
       "kind": "module_product",
       "product_family": "messaging",
       "milestone": "inbox-performance",
-      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold."
+      "notes": "Effort 3 (three distinct batch sources); split into participant-batch vs message/unread-batch if it doesn't fit one run. Depends on F-018's Graph.users. Below threshold. Reconciled 2026-12-27: already on master via PR #59."
     },
     {
       "id": "F-021",
@@ -603,6 +604,56 @@
       "notes": "1b-grounded in repo evidence (dead-end UX vein: Vote persisted+published but never rendered). Isolated to the restaurants module; no overlap with the open F-025..F-035 PR queue. Note: F-025..F-035 ids are already reserved by concurrent open PRs (codex + claude tracks), so this run allocated F-036 and set next_id=37 to avoid collision; those items are not in this backlog because they live on unmerged branches."
     },
     {
+      "id": "F-039",
+      "title": "Schedule the news sync daily",
+      "problem": "Nothing in the repo runs news:sync, so the paper goes stale unless someone runs it by hand.",
+      "evidence": "LOOP.md newsroom backlog: \"Schedule the news sync daily (Sidekiq-cron or Heroku Scheduler running `bin/rails news:sync`) and report counts in the run log\"; Procfile has only web and release.",
+      "northstar_fit": "A daily paper only works if it is fresh every day.",
+      "acceptance": [
+        "news:sync runs once a day in production",
+        "Each run logs created/updated/unchanged/failed counts"
+      ],
+      "impact": 5,
+      "effort": 1,
+      "confidence": 0.9,
+      "score": 4.5,
+      "status": "blocked",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-27",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "daily-sync",
+      "notes": "needs-human-approval: Sidekiq-cron is a new dependency and Heroku Scheduler is deploy configuration, both hard walls. The rake task already prints counts, so Dane only needs to add a daily Heroku Scheduler job running `bin/rails news:sync`."
+    },
+    {
+      "id": "F-040",
+      "title": "Show a Today in Austin strip on the home feed",
+      "problem": "The home page redirects to the feed, which shows no news, so residents only see the Austin paper if they open the News tab.",
+      "evidence": "LOOP.md newsroom backlog: \"Put the latest three stories at the top of the home feed as a \\\"Today in Austin\\\" strip, via the news module's public API\"; News::FrontPage.latest has no caller.",
+      "northstar_fit": "Puts what the city is deciding on the first screen residents see, the core of the newspaper focus.",
+      "acceptance": [
+        "The three newest stories appear above the composer, newest first, with section and date",
+        "Each headline opens its story page and the strip links to /news",
+        "Nothing renders before the first sync, in the Saved view, or when the news module is off",
+        "Feed and news never reference each other; Packwerk passes"
+      ],
+      "impact": 5,
+      "effort": 2,
+      "confidence": 0.9,
+      "score": 2.25,
+      "status": "done",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2026-12-27",
+      "pr": "https://github.com/danecjensen/citysocial/pull/61",
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "home-strip",
+      "notes": "Uses a new PlatformCore::HomePanels registry, mirroring ProfilePanels."
+    },
+    {
       "id": "F-041",
       "title": "Give council topics their own section pages",
       "problem": "Topics are only a query-param filter on the front page, with no section page a resident can bookmark or share.",
@@ -627,6 +678,32 @@
       "product_family": "news",
       "milestone": "topic-sections",
       "notes": "Queued in PR #61. Sections are defined in News::TopicSection. Only about 8 of the newest 50 council items carry tags, so sections start small."
+    },
+    {
+      "id": "F-042",
+      "title": "Publish a This week at City Hall digest page",
+      "problem": "There is no single page that sums up a week of council activity.",
+      "evidence": "LOOP.md newsroom backlog: \"A weekly \\\"This week at City Hall\\\" digest page generated from the week's stories\"",
+      "northstar_fit": "Helps residents catch up on city decisions quickly without following the site daily.",
+      "acceptance": [
+        "A page lists the City Hall stories of one Austin-time week, grouped by topic",
+        "Residents can move to the previous week",
+        "A week with no stories shows an EmptyState",
+        "No migration"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "confidence": 0.8,
+      "score": 1.6,
+      "status": "ready",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-27",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "weekly-digest",
+      "notes": ""
     },
     {
       "id": "F-043",

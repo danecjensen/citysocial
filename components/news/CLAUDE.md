@@ -31,6 +31,8 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
   the rules that sort items into kinds; routine items are only counted. Test a
   rule change against several real agendas before trusting it.
 - `News::FrontPage.latest` is the read-only API for other modules.
+- `News::HomeStripComponent` is the home feed's "Today in Austin" strip,
+  registered with `PlatformCore::HomePanels` in `lib/news/engine.rb`.
 
 ## UI (shared design system)
 - Build views from `PlatformCore::Ui::*` components (Button, Card, Table,
