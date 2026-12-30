@@ -18,6 +18,8 @@ PlatformCore::Engine.routes.draw do
 
   # The admin area is a single page; the per-resource routes below are the
   # actions its sections post to.
+  get "/search", to: "search#show", as: :search
+
   namespace :admin do
     root to: "dashboard#show"
     resources :users, only: %i[update destroy]

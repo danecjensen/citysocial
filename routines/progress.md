@@ -398,3 +398,21 @@ North Star: Shows residents what the city is deciding while they can still speak
 Notes: Master green on arrival (401 examples). DanesIdeas Inbox empty. F-039 (daily sync) is still blocked on Dane; F-040 and F-041 are in open PRs #61 and #62. Took the next unticked newsroom item. This makes 6 open claude/* PRs, so the next run stops at the circuit breaker until some are merged or closed.
 Learnings:
 - The City Clerk's /council/meetings page links each meeting as /council/YYYY/YYYYMMDD-<type> (reg, wrk, spec); every agenda item has a #NNN anchor and dated backup documents.
+## 2026-12-27 13:11 — F-040
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/61
+Changed: components/platform_core/app/public/platform_core/home_panels.rb, components/news/app/public/news/home_strip_component.rb, components/news/lib/news/engine.rb, components/feed/app/views/feed/posts/index.html.erb, spec/public/platform_core/home_panels_spec.rb, spec/requests/news_home_strip_spec.rb, LOOP.md, docs/roadmap.md, components/{feed,news}/CLAUDE.md, routines/backlog.json
+North Star: Puts what the city is deciding on the first screen residents see, the core of the newspaper focus.
+Notes: Master green on arrival (401 examples), 409 after. DanesIdeas Inbox empty. 1b gate open: queued F-039, F-040, F-041 and F-042 from LOOP.md's newsroom backlog. F-039 (daily news:sync) is blocked needs-human-approval: it needs a new gem or Heroku Scheduler, and nothing in the repo runs the sync today. Marked F-014, F-019 and F-020 done (shipped in #59). F-025 to F-038 are reserved by earlier PRs, so ids started at F-039.
+Learnings:
+- To put a module's content on the home feed, register a component with PlatformCore::HomePanels from its engine; feed must not name it.
+- `bin/rails news:sync` reaches the live city sources from this container, so real stories are available for screenshots.
+## 2026-12-28 13:08 — F-041
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/62
+Changed: components/news/app/models/news/{topic_section,story}.rb, components/news/app/controllers/news/topic_sections_controller.rb, components/news/app/views/news/{topic_sections,stories}, components/news/config/routes.rb, spec/requests/news_topic_sections_spec.rb, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Lets residents go straight to the city decisions they care about, a step toward make-your-own-paper.
+Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty. F-039 to F-042 were queued in open PR #61, so this run took F-041 from there; F-039 (daily sync) is still blocked on Dane. 1b skipped: LOOP.md's newsroom backlog already supplied the next item.
+Learnings:
+- Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
+- The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
