@@ -27,6 +27,10 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
   and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
   the rules that sort items into kinds; routine items are only counted. Test a
   rule change against several real agendas before trusting it.
+- `News::Week` is one Monday-to-Sunday week in Austin time, built from stored
+  stories at request time. A follow-up counts in the week of its latest update,
+  so older weeks thin out as items change. It groups by lead department because
+  council topic tags are missing from most items.
 - `News::FrontPage.latest` is the read-only API for other modules.
 
 ## UI (shared design system)

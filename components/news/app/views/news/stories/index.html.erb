@@ -29,6 +29,7 @@
     <section aria-labelledby="city-hall-heading">
       <h2 id="city-hall-heading" class="mb-2 font-display text-lg font-black text-ink">City Hall</h2>
       <p class="mb-2 text-sm text-ink-muted">What the city has done about Council's directives, newest update first.</p>
+      <p class="mb-2 text-sm"><%= link_to "This week at City Hall →", current_week_path, class: "font-semibold text-brand-700 hover:underline" %></p>
       <% if @city_hall.any? %>
         <% @city_hall.each do |story| %><%= render "news/stories/story", story: story %><% end %>
       <% else %>

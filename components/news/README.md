@@ -9,6 +9,9 @@ The Austin newspaper: a front page at `/news` built from public sources.
   gets a story once its agenda is posted, listing public hearings, zoning
   cases, policy changes and items naming $10 million or more. The front page
   points to the next one.
+- **This week at City Hall:** `/news/week` gathers one week's Council meetings
+  and follow-ups, grouped by lead department. Past weeks are at
+  `/news/week/<monday>`.
 - **Around Town:** the City of Austin news release RSS feed.
 
 `bin/rails news:sync` fetches them all and upserts stories. It is safe to run as

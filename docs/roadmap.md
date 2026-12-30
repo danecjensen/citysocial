@@ -9,6 +9,8 @@
 - news Council meetings: one story per regular meeting from the City Clerk's
   posted agenda, listing hearings, zoning cases, policy and $10M+ items, with a
   "Next Council meeting" card on the front page.
+- news weekly digest: "This week at City Hall" at `/news/week`, and any past week
+  at `/news/week/<monday>`: Council meetings plus follow-ups by lead department.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to
   analytics bridge, authentication lifecycle events, environment-safe setup,
