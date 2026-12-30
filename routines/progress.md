@@ -370,6 +370,16 @@ Learnings:
 - CRITICAL git gotcha: this fresh clone booted on a DETACHED HEAD that was AHEAD of the local `master` ref (b575592 vs stale 7423bdb — several merged PRs, incl. F-010, missing from local master). `git checkout -B <branch> master` silently based the branch on the stale ref and reverted files. Always `git fetch origin master` and branch off `origin/master`, never the local `master` ref. Verified via reflog + `git merge-base --is-ancestor`.
 - ActiveSupport::Notifications query-count helper must take an explicit `&block` and pass it to `.subscribed(callback, "sql.active_record", &block)` — the `{ yield }` form trips RuboCop Style/ExplicitBlockArgument.
 
+## 2026-12-27 13:11 — F-040
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/61
+Changed: components/platform_core/app/public/platform_core/home_panels.rb, components/news/app/public/news/home_strip_component.rb, components/news/lib/news/engine.rb, components/feed/app/views/feed/posts/index.html.erb, spec/public/platform_core/home_panels_spec.rb, spec/requests/news_home_strip_spec.rb, LOOP.md, docs/roadmap.md, components/{feed,news}/CLAUDE.md, routines/backlog.json
+North Star: Puts what the city is deciding on the first screen residents see, the core of the newspaper focus.
+Notes: Master green on arrival (401 examples), 409 after. DanesIdeas Inbox empty. 1b gate open: queued F-039, F-040, F-041 and F-042 from LOOP.md's newsroom backlog. F-039 (daily news:sync) is blocked needs-human-approval: it needs a new gem or Heroku Scheduler, and nothing in the repo runs the sync today. Marked F-014, F-019 and F-020 done (shipped in #59). F-025 to F-038 are reserved by earlier PRs, so ids started at F-039.
+Learnings:
+- To put a module's content on the home feed, register a component with PlatformCore::HomePanels from its engine; feed must not name it.
+- `bin/rails news:sync` reaches the live city sources from this container, so real stories are available for screenshots.
+
 ## 2026-12-29 13:08 — F-043
 Outcome: shipped
 PR: https://github.com/danecjensen/citysocial/pull/63

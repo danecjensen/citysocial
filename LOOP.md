@@ -50,11 +50,11 @@ happening in Austin and like city council type stuff."*
 
 Items marked *(needs news module)* depend on the `news` module landing first.
 
-- [ ] Ingest City of Austin council follow-ups and city news releases into a
+- [x] Ingest City of Austin council follow-ups and city news releases into a
       `news` module with a `/news` front page *(the first newsroom PR)*
 - [ ] Schedule the news sync daily (Sidekiq-cron or Heroku Scheduler running
       `bin/rails news:sync`) and report counts in the run log *(needs news module)*
-- [ ] Put the latest three stories at the top of the home feed as a "Today in
+- [x] Put the latest three stories at the top of the home feed as a "Today in
       Austin" strip, via the news module's public API *(needs news module)*
 - [ ] Topic sections from council tags (Housing, Transportation, Parks,
       Public Safety) with their own pages *(needs news module)*

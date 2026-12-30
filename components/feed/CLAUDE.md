@@ -26,3 +26,5 @@ Put a file in `app/public/` only when a sibling module actually calls it.
 - Engagement writes go through the matching command object (`CreateComment`,
   `ReactToPost`, `ToggleSave`, or `CastPollVote`) so each successful action emits
   one content-free domain event.
+- The home feed renders `PlatformCore::HomePanels` above the composer. A sibling
+  that wants space there registers a panel; feed never names it.
