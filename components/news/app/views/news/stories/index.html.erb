@@ -18,6 +18,10 @@
   </nav>
 <% end %>
 
+<% if @next_meeting && @next_meeting != @lead %>
+  <%= render "news/stories/next_meeting", story: @next_meeting %>
+<% end %>
+
 <% if @lead %>
   <div class="mb-8"><%= render "news/stories/story", story: @lead, lead: true %></div>
 
