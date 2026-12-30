@@ -4,6 +4,7 @@ module Notifications
       feed.post_created
       communities.post_created
       shared_calendar.event_created
+      communities.comment_created
       feedback.submission_status_changed
     ].freeze
 

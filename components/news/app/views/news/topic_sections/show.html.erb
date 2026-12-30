@@ -1,0 +1,18 @@
+<p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
+<%= render PlatformCore::Ui::PageHeaderComponent.new(title: @topic_section.name, subtitle: @topic_section.description) %>
+<%= render "news/topic_sections/nav", current: @topic_section %>
+
+<% if @stories.any? %>
+  <div class="mx-auto max-w-3xl">
+    <div class="mb-6"><%= render "news/stories/story", story: @stories.first, lead: true %></div>
+    <% @stories.drop(1).each do |story| %><%= render "news/stories/story", story: story %><% end %>
+  </div>
+<% else %>
+  <%= render PlatformCore::Ui::EmptyStateComponent.new(
+        title: "No #{@topic_section.name} stories yet",
+        body: "New Council follow-ups and city news on this topic will show up here.") do |empty| %>
+    <% empty.with_action do %>
+      <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: root_path) do %>Read all stories<% end %>
+    <% end %>
+  <% end %>
+<% end %>

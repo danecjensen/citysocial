@@ -27,7 +27,12 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
   and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
   the rules that sort items into kinds; routine items are only counted. Test a
   rule change against several real agendas before trusting it.
+- `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
+  council tags and city departments each one covers. When a source starts using
+  a new tag, add it there; no migration or re-sync is needed.
 - `News::FrontPage.latest` is the read-only API for other modules.
+- `News::HomeStripComponent` is the home feed's "Today in Austin" strip,
+  registered with `PlatformCore::HomePanels` in `lib/news/engine.rb`.
 
 ## UI (shared design system)
 - Build views from `PlatformCore::Ui::*` components (Button, Card, Table,
