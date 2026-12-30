@@ -169,7 +169,7 @@ RSpec.describe "Feedback", type: :request do
     create(:feedback_submission, status: "in_progress")
     login_as(create(:user, :admin))
 
-    get "/feedback/admin"
+    get "/admin"
 
     expect(response).to have_http_status(:ok)
     # The per-row update form is bound to the submission, so its status select must

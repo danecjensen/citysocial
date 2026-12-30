@@ -11,7 +11,10 @@ module PlatformCore
 
     Result = Data.define(:title, :subtitle, :path, :type)
     Provider = Data.define(:key, :label, :module_key, :types, :callable, :more_path)
-    Group = Data.define(:key, :label, :types, :results, :more_path, :disabled, :unavailable)
+    Group = Data.define(:key, :label, :types, :results, :more_path, :disabled, :unavailable) do
+      def disabled? = disabled
+      def unavailable? = unavailable
+    end
     Response = Data.define(:query, :selected_type, :groups) do
       def blank?
         query.blank?
