@@ -23,14 +23,14 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
   link and public facts in `details`. Never copy whole articles.
 - Public data only. Respect each source's terms; fetch over https with
   `News::HttpFetch` (honest User-Agent, timeouts, size cap).
-- `News::Sources::CouncilMeetings` makes one story per regular Council meeting
-  and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
-  the rules that sort items into kinds; routine items are only counted. Test a
-  rule change against several real agendas before trusting it.
 - `News::Week` is one Monday-to-Sunday week in Austin time, built from stored
   stories at request time. A follow-up counts in the week of its latest update,
   so older weeks thin out as items change. It groups by lead department because
   council topic tags are missing from most items.
+- `News::Sources::CouncilMeetings` makes one story per regular Council meeting
+  and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
+  the rules that sort items into kinds; routine items are only counted. Test a
+  rule change against several real agendas before trusting it.
 - `News::FrontPage.latest` is the read-only API for other modules.
 
 ## UI (shared design system)
