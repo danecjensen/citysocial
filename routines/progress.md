@@ -379,3 +379,12 @@ Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty
 Learnings:
 - Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
 - The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
+
+## 2026-12-29 13:08 — F-043
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/63
+Changed: components/news/app/models/news/{agenda_item,story}.rb, components/news/app/models/news/sources/council_meetings.rb, components/news/app/public/news/sync.rb, components/news/app/controllers/news/stories_controller.rb, components/news/app/views/news/stories, spec/{fixtures,models,requests}, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Shows residents what the city is deciding while they can still speak up, the core of the newspaper focus.
+Notes: Master green on arrival (401 examples). DanesIdeas Inbox empty. F-039 (daily sync) is still blocked on Dane; F-040 and F-041 are in open PRs #61 and #62. Took the next unticked newsroom item. This makes 6 open claude/* PRs, so the next run stops at the circuit breaker until some are merged or closed.
+Learnings:
+- The City Clerk's /council/meetings page links each meeting as /council/YYYY/YYYYMMDD-<type> (reg, wrk, spec); every agenda item has a #NNN anchor and dated backup documents.

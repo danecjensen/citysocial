@@ -58,7 +58,7 @@ Items marked *(needs news module)* depend on the `news` module landing first.
       Austin" strip, via the news module's public API *(needs news module)*
 - [x] Topic sections from council tags (Housing, Transportation, Parks,
       Public Safety) with their own pages *(needs news module)*
-- [ ] Council meeting pages: one story per upcoming regular meeting, built from
+- [x] Council meeting pages: one story per upcoming regular meeting, built from
       the city's posted agenda, listing the items residents will care about
       *(needs news module)*
 - [ ] Let residents follow a topic or a council member and get a notification

@@ -26,6 +26,10 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 - `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
   council tags and city departments each one covers. When a source starts using
   a new tag, add it there; no migration or re-sync is needed.
+- `News::Sources::CouncilMeetings` makes one story per regular Council meeting
+  and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
+  the rules that sort items into kinds; routine items are only counted. Test a
+  rule change against several real agendas before trusting it.
 - `News::FrontPage.latest` is the read-only API for other modules.
 
 ## UI (shared design system)
