@@ -669,15 +669,15 @@
       "effort": 2,
       "confidence": 0.85,
       "score": 1.7,
-      "status": "ready",
+      "status": "done",
       "origin": "danes-ideas",
-      "attempts": 0,
+      "attempts": 1,
       "created": "2026-12-27",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/62",
       "kind": "module_feature",
       "product_family": "news",
       "milestone": "topic-sections",
-      "notes": ""
+      "notes": "Queued in PR #61. Sections are defined in News::TopicSection. Only about 8 of the newest 50 council items carry tags, so sections start small."
     },
     {
       "id": "F-042",

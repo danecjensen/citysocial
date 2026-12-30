@@ -380,6 +380,16 @@ Learnings:
 - To put a module's content on the home feed, register a component with PlatformCore::HomePanels from its engine; feed must not name it.
 - `bin/rails news:sync` reaches the live city sources from this container, so real stories are available for screenshots.
 
+## 2026-12-28 13:08 — F-041
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/62
+Changed: components/news/app/models/news/{topic_section,story}.rb, components/news/app/controllers/news/topic_sections_controller.rb, components/news/app/views/news/{topic_sections,stories}, components/news/config/routes.rb, spec/requests/news_topic_sections_spec.rb, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Lets residents go straight to the city decisions they care about, a step toward make-your-own-paper.
+Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty. F-039 to F-042 were queued in open PR #61, so this run took F-041 from there; F-039 (daily sync) is still blocked on Dane. 1b skipped: LOOP.md's newsroom backlog already supplied the next item.
+Learnings:
+- Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
+- The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
+
 ## 2026-12-29 13:08 — F-043
 Outcome: shipped
 PR: https://github.com/danecjensen/citysocial/pull/63

@@ -11,6 +11,9 @@ The Austin newspaper: a front page at `/news` built from public sources.
   points to the next one.
 - **Around Town:** the City of Austin news release RSS feed.
 
+Housing, Transportation, Parks and Public Safety each have their own page at
+`/news/topics/<slug>`, drawing on every source (see `News::TopicSection`).
+
 `bin/rails news:sync` fetches them all and upserts stories. It is safe to run as
 often as you like; unchanged stories are left alone. Set `SOCRATA_APP_TOKEN`
 (free, optional) to avoid shared rate limits on the open data API.
