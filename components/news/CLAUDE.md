@@ -23,6 +23,9 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
   link and public facts in `details`. Never copy whole articles.
 - Public data only. Respect each source's terms; fetch over https with
   `News::HttpFetch` (honest User-Agent, timeouts, size cap).
+- `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
+  council tags and city departments each one covers. When a source starts using
+  a new tag, add it there; no migration or re-sync is needed.
 - `News::Sources::CouncilMeetings` makes one story per regular Council meeting
   and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
   the rules that sort items into kinds; routine items are only counted. Test a
