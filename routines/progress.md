@@ -378,3 +378,12 @@ North Star: Shows residents what the city is deciding while they can still speak
 Notes: Master green on arrival (401 examples). DanesIdeas Inbox empty. F-039 (daily sync) is still blocked on Dane; F-040 and F-041 are in open PRs #61 and #62. Took the next unticked newsroom item. This makes 6 open claude/* PRs, so the next run stops at the circuit breaker until some are merged or closed.
 Learnings:
 - The City Clerk's /council/meetings page links each meeting as /council/YYYY/YYYYMMDD-<type> (reg, wrk, spec); every agenda item has a #NNN anchor and dated backup documents.
+
+## 2026-12-30 13:09 — F-042
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/65
+Changed: components/news/app/models/news/{week,story}.rb, components/news/app/controllers/news/weeks_controller.rb, components/news/app/views/news/{weeks,stories}, components/news/config/routes.rb, spec/requests/news_weeks_spec.rb, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Helps residents catch up on city decisions quickly without following the site daily.
+Notes: Master green on arrival (421 examples), 430 after. DanesIdeas Inbox empty. Took F-042 from the queue in open PRs #61/#64; F-039 (daily sync) is still blocked on Dane, and follows and "make your own paper" need a migration. Open PR #64 lands six older PRs but its CI fails on 4 specs of its own; left alone.
+Learnings:
+- Council follow-ups nearly always name a lead department but rarely a topic tag, so group by department.

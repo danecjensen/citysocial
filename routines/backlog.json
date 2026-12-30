@@ -199,7 +199,7 @@
       "origin": "danes-ideas",
       "attempts": 1,
       "created": "2026-12-27",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/65",
       "kind": "module_feature",
       "product_family": "news",
       "milestone": "weekly-digest",
