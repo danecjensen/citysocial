@@ -12,6 +12,9 @@
 - news Council meetings: one story per regular meeting from the City Clerk's
   posted agenda, listing hearings, zoning cases, policy and $10M+ items, with a
   "Next Council meeting" card on the front page.
+- news conversations: residents comment on and react to a story on its own page,
+  through the kernel's `Conversations` registry and the feed's existing comments
+  and reactions. The first response puts the story on the home feed.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to
   analytics bridge, authentication lifecycle events, environment-safe setup,

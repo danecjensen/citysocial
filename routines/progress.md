@@ -416,3 +416,13 @@ Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty
 Learnings:
 - Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
 - The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
+
+## 2026-12-31 13:08 — F-044
+Outcome: shipped
+PR: PENDING_PR
+Changed: components/platform_core/app/public/platform_core/conversations.rb, components/feed/app/{components,controllers,services}/feed/conversation*, components/feed/{config/routes,lib/feed/engine,lib/feed/events}.rb, components/feed/app/services/feed/{create_comment,react_to_post}.rb, components/news/app/models/news/story.rb, components/news/app/views/news/stories/show.html.erb, specs, LOOP.md, docs/roadmap.md, components/{feed,news}/CLAUDE.md, routines/backlog.json
+North Star: Turns the paper into a conversation between neighbors, the social half of a city newspaper.
+Notes: Master green on arrival (458 examples), 472 after. DanesIdeas Inbox empty. F-042 is in open PR #65. 1b gate open: queued F-045 to F-048 from LOOP.md; F-047 (follows) and F-048 (make your own paper) are blocked needs-human-approval because each needs a migration, and F-039 (daily sync) is still blocked on Dane.
+Learnings:
+- To let residents respond to a module's page, render PlatformCore::Conversations.component(subject, current_user); feed supplies comments and reactions.
+- Do not project synced content into the feed in bulk: the home feed shows 50 posts and a first sync creates about 60 stories.
