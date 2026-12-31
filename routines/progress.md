@@ -419,7 +419,7 @@ Learnings:
 
 ## 2026-12-31 13:08 — F-044
 Outcome: shipped
-PR: PENDING_PR
+PR: https://github.com/danecjensen/citysocial/pull/66
 Changed: components/platform_core/app/public/platform_core/conversations.rb, components/feed/app/{components,controllers,services}/feed/conversation*, components/feed/{config/routes,lib/feed/engine,lib/feed/events}.rb, components/feed/app/services/feed/{create_comment,react_to_post}.rb, components/news/app/models/news/story.rb, components/news/app/views/news/stories/show.html.erb, specs, LOOP.md, docs/roadmap.md, components/{feed,news}/CLAUDE.md, routines/backlog.json
 North Star: Turns the paper into a conversation between neighbors, the social half of a city newspaper.
 Notes: Master green on arrival (458 examples), 472 after. DanesIdeas Inbox empty. F-042 is in open PR #65. 1b gate open: queued F-045 to F-048 from LOOP.md; F-047 (follows) and F-048 (make your own paper) are blocked needs-human-approval because each needs a migration, and F-039 (daily sync) is still blocked on Dane.

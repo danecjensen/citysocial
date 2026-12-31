@@ -329,7 +329,7 @@
       "origin": "danes-ideas",
       "attempts": 1,
       "created": "2026-12-31",
-      "pr": "PENDING_PR",
+      "pr": "https://github.com/danecjensen/citysocial/pull/66",
       "kind": "module_feature",
       "product_family": "news",
       "milestone": "story-conversations",
