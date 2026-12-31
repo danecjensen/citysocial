@@ -9,7 +9,8 @@ module News
       "city_hall" => "City Hall",
       "city_news" => "City News",
       "public_safety" => "Public Safety",
-      "health" => "Health"
+      "health" => "Health",
+      "transit" => "Transit"
     }.freeze
 
     SUMMARY_LIMIT = 1_000

@@ -9,6 +9,9 @@
   and a `News::FrontPage.latest` public API. The newest three headlines lead the
   home feed as "Today in Austin" through the kernel's `HomePanels` registry.
   Next steps live in LOOP.md.
+- news transit alerts: Capital Metro's GTFS-Realtime service alerts from the
+  City's open data portal fill Around Town and the Transportation page, so the
+  column has stories even when the city's own site refuses the sync.
 - news Council meetings: one story per regular meeting from the City Clerk's
   posted agenda, listing hearings, zoning cases, policy and $10M+ items, with a
   "Next Council meeting" card on the front page.
