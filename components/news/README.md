@@ -10,6 +10,10 @@ The Austin newspaper: a front page at `/news` built from public sources.
   cases, policy changes and items naming $10 million or more. The front page
   points to the next one.
 - **Around Town:** the City of Austin news release RSS feed.
+- **Transit:** Capital Metro's GTFS-Realtime service alerts, published as open
+  data on `data.austintexas.gov` (dataset `9zu9-jwr2`). CMTA's developer
+  terms describe the data as "available for everyone to use, explore, and
+  share". Alerts show in Around Town and on the Transportation page.
 
 Housing, Transportation, Parks and Public Safety each have their own page at
 `/news/topics/<slug>`, drawing on every source (see `News::TopicSection`).

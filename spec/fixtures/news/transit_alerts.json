@@ -1,0 +1,39 @@
+{
+  "header": { "gtfsRealtimeVersion": "2.0", "incrementality": "FULL_DATASET", "timestamp": "1798675200" },
+  "entity": [
+    {
+      "id": "alert-riverside-detour",
+      "alert": {
+        "activePeriod": [{ "start": "1798588800", "end": "1801267200" }],
+        "informedEntity": [{ "routeId": "20" }],
+        "cause": "CONSTRUCTION",
+        "effect": "DETOUR",
+        "url": { "translation": [{ "text": "http://www.capmetro.org/alerts/riverside-and-ih-35-bridge-construction-detour", "language": "en" }] },
+        "headerText": { "translation": [
+          { "text": "Desvío en Riverside", "language": "es" },
+          { "text": "Riverside and I-35 bridge construction detour", "language": "en" }
+        ] },
+        "descriptionText": { "translation": [{ "text": "<p>Routes 20 and 7 detour around the bridge work.</p><p>Details at https://tracking.example.com/x</p>", "language": "en" }] }
+      }
+    },
+    {
+      "id": "alert-holiday",
+      "alert": {
+        "active_period": [{ "start": 1798675200 }],
+        "cause": "HOLIDAY",
+        "effect": "MODIFIED_SERVICE",
+        "url": { "translation": [{ "text": "https://evil.example.com/phish" }] },
+        "header_text": { "translation": [{ "text": "Holiday service schedule" }] }
+      }
+    },
+    {
+      "id": "alert-expired",
+      "alert": {
+        "activePeriod": [{ "start": "1790000000", "end": "1790086400" }],
+        "headerText": { "translation": [{ "text": "Old closure, already over", "language": "en" }] }
+      }
+    },
+    { "id": "alert-no-header", "alert": { "effect": "DETOUR" } },
+    { "id": "vehicle-1", "vehicle": { "trip": {} } }
+  ]
+}

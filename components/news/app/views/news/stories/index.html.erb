@@ -39,7 +39,7 @@
     </section>
     <section aria-labelledby="around-town-heading">
       <h2 id="around-town-heading" class="mb-2 font-display text-lg font-black text-ink">Around Town</h2>
-      <p class="mb-2 text-sm text-ink-muted">The city's own news releases: public safety, health and services.</p>
+      <p class="mb-2 text-sm text-ink-muted">City news releases and Capital Metro service alerts: public safety, health, services and getting around.</p>
       <% if @around_town.any? %>
         <% @around_town.each do |story| %><%= render "news/stories/story", story: story %><% end %>
       <% else %>
