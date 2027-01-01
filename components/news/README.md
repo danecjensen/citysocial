@@ -10,6 +10,9 @@ The Austin newspaper: a front page at `/news` built from public sources.
   cases, policy changes and items naming $10 million or more. The front page
   points to the next one.
 - **Around Town:** the City of Austin news release RSS feed.
+- **Zoning cases:** requests to rezone property, from the city's Zoning Cases
+  open data (`data.austintexas.gov` dataset `edir-dcnf`, licensed Public
+  Domain). Listed at `/news/zoning`, with a filter by Council district.
 
 Housing, Transportation, Parks and Public Safety each have their own page at
 `/news/topics/<slug>`, drawing on every source (see `News::TopicSection`).

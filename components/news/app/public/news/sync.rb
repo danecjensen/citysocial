@@ -16,7 +16,12 @@ module News
     end
 
     def self.default_sources
-      [News::Sources::CouncilFollowups.new, News::Sources::CouncilMeetings.new, News::Sources::CityNews.new]
+      [
+        News::Sources::CouncilFollowups.new,
+        News::Sources::CouncilMeetings.new,
+        News::Sources::CityNews.new,
+        News::Sources::ZoningCases.new
+      ]
     end
 
     def self.call(sources: default_sources, logger: Rails.logger)

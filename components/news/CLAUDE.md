@@ -33,6 +33,12 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 - `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
   council tags and city departments each one covers. When a source starts using
   a new tag, add it there; no migration or re-sync is needed.
+- `News::Sources::ZoningCases` makes one story per zoning case, dated by when it
+  was filed. The dataset also holds applicants' and owners' names, addresses and
+  phone numbers: request only the columns in `FIELDS`, never those.
+- Zoning cases stay out of the lead, the columns and the home strip
+  (`News::Story.headlines`); they appear in their own front page block and at
+  `/news/zoning`.
 - `News::FrontPage.latest` is the read-only API for other modules.
 - `News::HomeStripComponent` is the home feed's "Today in Austin" strip,
   registered with `PlatformCore::HomePanels` in `lib/news/engine.rb`.

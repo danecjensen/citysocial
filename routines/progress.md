@@ -416,3 +416,13 @@ Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty
 Learnings:
 - Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
 - The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
+
+## 2027-01-01 13:08 — F-049
+Outcome: shipped
+PR: PR_URL
+Changed: components/news/app/models/news/{zoning_code,story}.rb, components/news/app/models/news/sources/zoning_cases.rb, components/news/app/public/news/{sync,front_page}.rb, components/news/app/controllers/news/{zoning_cases,stories}_controller.rb, components/news/app/views/news, components/news/config/routes.rb, specs, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Shows residents what may be built near them while the request is still open, core city-decision news they can narrow to their own district.
+Notes: Master green on arrival (458 examples), 483 after. DanesIdeas Inbox empty. F-042, F-044 and CapMetro alerts are in open PRs #65, #66 and #67. Daily sync (F-039) needs Dane; topic follows and make-your-own-paper need migrations. Picked zoning cases over library events because the data is updated daily, licensed Public Domain, and on data.austintexas.gov, which production can reach; the library's listing on that portal dates from 2016.
+Learnings:
+- Open data sets can carry names and phone numbers next to the public facts. Ask for named columns with $select, and add a spec that the contact columns are never requested.
+- data.austintexas.gov sometimes answers 503 "Service unavailable"; retry before concluding a dataset is broken.

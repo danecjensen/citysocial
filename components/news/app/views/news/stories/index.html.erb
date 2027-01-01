@@ -52,3 +52,16 @@
         title: "No stories yet",
         body: "The news sync hasn't run yet. Once it does, Council follow-ups and city news show up here.") %>
 <% end %>
+
+<% if @zoning_cases.present? %>
+  <section aria-labelledby="zoning-heading" class="mt-10">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="zoning-heading" class="font-display text-lg font-black text-ink">New zoning cases</h2>
+      <%= link_to "All cases by district", zoning_cases_path, class: "text-sm font-semibold text-brand-700 hover:underline" %>
+    </div>
+    <p class="mt-1 text-sm text-ink-muted">What property owners are asking to build or change.</p>
+    <div class="grid gap-x-8 lg:grid-cols-2">
+      <% @zoning_cases.each do |story| %><%= render "news/zoning_cases/case", story: story %><% end %>
+    </div>
+  </section>
+<% end %>

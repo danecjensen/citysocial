@@ -12,6 +12,10 @@
 - news Council meetings: one story per regular meeting from the City Clerk's
   posted agenda, listing hearings, zoning cases, policy and $10M+ items, with a
   "Next Council meeting" card on the front page.
+- news zoning cases: rezoning, historic zoning and neighborhood plan requests from
+  the city's Zoning Cases open data at `/news/zoning`, filtered by Council
+  district, with the newest four on the front page. Applicant and owner contact
+  details in the dataset are never requested.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to
   analytics bridge, authentication lifecycle events, environment-safe setup,

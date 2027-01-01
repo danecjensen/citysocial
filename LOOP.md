@@ -72,6 +72,7 @@ Items marked *(needs news module)* depend on the `news` module landing first.
 - [ ] Add more public sources one at a time (Austin Public Library events,
       CapMetro service alerts, permits and zoning cases), each with its own
       fetcher, fixture-based tests, and a note on the source's terms
+      *(zoning cases done; building permits and library events remain)*
 
 ## Hard rules for news sources
 

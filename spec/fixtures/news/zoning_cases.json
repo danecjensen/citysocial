@@ -1,0 +1,67 @@
+[
+  {
+    "folderrsn": "13813940",
+    "case_number": "C14-2026-0086",
+    "case_name": "4210 S. Congress",
+    "sub_type": "Zoning/Rezoning",
+    "detailed_status": "In Review",
+    "description_of_work": "The applicant is requesting to rezone approximately 6.00 acres from CS-MU-NP to CS-DBC60-NP.",
+    "existing_zoning": "CS-MU-NP",
+    "proposed_zoning": "CS-DBC60-NP",
+    "site_address": "4210 S CONGRESS   , AUSTIN,TX 78745",
+    "council_district": "3",
+    "application_start_date": "2026-12-04T00:00:00.000",
+    "link": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13813940"
+  },
+  {
+    "folderrsn": "13821219",
+    "case_name": "2303 Rio Grande Street",
+    "sub_type": "Zoning/Rezoning",
+    "detailed_status": "Pending",
+    "description_of_work": "The applicant is requesting to rezone approximately 0.163 acres from GO-MU-H-CO-NP to GO-MU-CO-NP.",
+    "existing_zoning": "GO-MU-H-CO-NP",
+    "proposed_zoning": "GO-MU-CO-NP",
+    "site_address": "2303  RIO GRANDE   , AUSTIN,TX 78705",
+    "council_district": "9",
+    "application_start_date": "2026-12-21T00:00:00.000",
+    "link": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13821219"
+  },
+  {
+    "folderrsn": "13810055",
+    "case_number": "C14H-2026-0079",
+    "case_name": "John Henry Faulk Library",
+    "sub_type": "Historical",
+    "detailed_status": "Notice Sent",
+    "description_of_work": "The applicant is proposing to rezone approximately 0.82 acres from P to -H.",
+    "existing_zoning": "P",
+    "proposed_zoning": "P-H",
+    "site_address": "800  GUADALUPE   , AUSTIN,TX 78701",
+    "council_district": "9",
+    "application_start_date": "2026-11-24T00:00:00.000",
+    "link": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13810055"
+  },
+  {
+    "folderrsn": "13811086",
+    "case_number": "NPA-2026-0018.01.SH",
+    "case_name": "111 and 223 W Anderson Ln SVRD EB Multifamily NPA",
+    "sub_type": "Amended Neighborhood Plan",
+    "detailed_status": "In Progress",
+    "description_of_work": "The applicant is requesting an NPA.",
+    "site_address": "111 W ANDERSON LN EB  , AUSTIN,TX 78752",
+    "council_district": "4",
+    "application_start_date": "2026-11-30T00:00:00.000",
+    "link": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13811086"
+  },
+  {
+    "folderrsn": "13818635",
+    "case_number": "C7d-2026-0020",
+    "case_name": "1604 Bruton Springs Road Disannexation",
+    "sub_type": "Disannexation",
+    "detailed_status": "Approved",
+    "description_of_work": "The applicant is proposing to disannex one property from the full-purpose jurisdiction under SB 1844.",
+    "site_address": "1604  BRUTON SPRINGS   , AUSTIN,TX 78733",
+    "council_district": "10",
+    "application_start_date": "2026-12-15T00:00:00.000",
+    "link": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&t_selected_folderrsn=13818635"
+  }
+]

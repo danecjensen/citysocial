@@ -2,6 +2,13 @@
 <%= render PlatformCore::Ui::PageHeaderComponent.new(title: @topic_section.name, subtitle: @topic_section.description) %>
 <%= render "news/topic_sections/nav", current: @topic_section %>
 
+<% if @topic_section.slug == "housing" %>
+  <p class="mb-6 text-sm text-ink-muted">
+    Looking for a rezoning near you?
+    <%= link_to "See zoning cases by district", zoning_cases_path, class: "font-semibold text-brand-700 hover:underline" %>
+  </p>
+<% end %>
+
 <% if @stories.any? %>
   <div class="mx-auto max-w-3xl">
     <div class="mb-6"><%= render "news/stories/story", story: @stories.first, lead: true %></div>
