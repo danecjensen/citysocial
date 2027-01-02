@@ -1,0 +1,8 @@
+<%# Local: current (the News::TopicSection being shown, or nil) %>
+<nav aria-label="Sections" class="mb-6 flex flex-wrap gap-x-6 gap-y-2 border-b border-line pb-3">
+  <% News::TopicSection.all.each do |section| %>
+    <%= link_to section.name, topic_section_path(section.slug),
+          class: (section == current ? "font-display text-base font-black text-brand-700 underline underline-offset-4" : "font-display text-base font-bold text-ink hover:text-brand-700"),
+          "aria-current": (section == current ? "page" : nil) %>
+  <% end %>
+</nav>

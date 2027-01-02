@@ -1,0 +1,17 @@
+<%# Local: story (a zoning case) %>
+<% status = story.details["case_status"] %>
+<% variant = { "Approved" => :success, "Denied" => :danger }.fetch(status) { status.to_s.start_with?("Scheduled") ? :brand : :neutral } %>
+<% place = [story.details["address"], story.details["council_district"] && "District #{story.details["council_district"]}"].compact %>
+<article class="border-b border-line py-4 last:border-b-0">
+  <div class="flex flex-wrap items-center gap-2">
+    <% if status %><%= render PlatformCore::Ui::BadgeComponent.new(variant: variant) do %><%= status %><% end %><% end %>
+    <span class="font-mono text-xs text-ink-muted">Filed <%= story.published_on.strftime("%b %-d, %Y") %></span>
+  </div>
+  <h3 class="mt-2 break-words font-display text-base font-bold leading-snug text-ink">
+    <%= link_to story.headline, story_path(story), class: "hover:text-brand-700" %>
+  </h3>
+  <% if place.any? %><p class="mt-1 text-sm font-semibold text-ink-muted"><%= place.join(" · ") %></p><% end %>
+  <% if story.summary.present? %>
+    <p class="mt-1 line-clamp-2 text-sm leading-snug text-ink-muted"><%= story.summary %></p>
+  <% end %>
+</article>

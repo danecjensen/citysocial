@@ -7,7 +7,7 @@ module News
     module_function
 
     def latest(limit: 3)
-      News::Story.latest.limit(limit).map do |story|
+      News::Story.headlines.latest.limit(limit).map do |story|
         Headline.new(
           headline: story.headline,
           path: "/news/s/#{story.id}",

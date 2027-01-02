@@ -28,6 +28,8 @@ module Feed
     #     -> emitted by Feed::PublishPost after a successful create.
     #   - "feed.comment_created", "feed.reaction_changed", "feed.save_changed",
     #     "feed.poll_voted", "feed.post_updated", and "feed.post_deleted".
+    #     Comment and reaction events carry the post's `source`, so responses to
+    #     news stories ("module:news") can be told apart from resident posts.
     #
     # Feed SUBSCRIBES TO every public, resident-facing creation/activity event
     # listed in Feed::IngestActivity::ACTIVITY. Private messaging,

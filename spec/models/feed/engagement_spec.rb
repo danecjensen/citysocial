@@ -18,7 +18,8 @@ RSpec.describe "Feed engagement" do
       comment_id: result.comment.id,
       post_id: post_record.id,
       author_id: resident.id,
-      post_author_id: author.id
+      post_author_id: author.id,
+      source: "web"
     )
   end
 

@@ -1,0 +1,27 @@
+<p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
+<%= render PlatformCore::Ui::PageHeaderComponent.new(
+      title: "Zoning cases",
+      subtitle: "Requests to change what can be built on a property, newest first, with where each one stands.") %>
+
+<nav aria-label="Council districts" class="mb-6 flex flex-wrap gap-2">
+  <% [nil, *News::ZoningCasesController::DISTRICTS].each do |district| %>
+    <%= link_to (district ? "District #{district}" : "All Austin"), zoning_cases_path(district: district),
+          class: (district == @district ? "rounded-full bg-brand-600 px-3 py-1 text-sm font-semibold text-white" : "rounded-full border border-line bg-surface px-3 py-1 text-sm font-semibold text-ink-muted hover:text-brand-700"),
+          "aria-current": (district == @district ? "page" : nil) %>
+  <% end %>
+</nav>
+
+<% if @cases.any? %>
+  <section aria-labelledby="cases-heading" class="mx-auto max-w-3xl">
+    <h2 id="cases-heading" class="font-display text-lg font-black text-ink"><%= @district ? "District #{@district}" : "All Austin" %></h2>
+    <% @cases.each do |story| %><%= render "news/zoning_cases/case", story: story %><% end %>
+  </section>
+<% else %>
+  <%= render PlatformCore::Ui::EmptyStateComponent.new(
+        title: @district ? "No recent zoning cases in District #{@district}" : "No zoning cases yet",
+        body: "New cases show up here after the city publishes them.") do |empty| %>
+    <% empty.with_action do %>
+      <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: @district ? zoning_cases_path : root_path) do %><%= @district ? "See all of Austin" : "Read all stories" %><% end %>
+    <% end %>
+  <% end %>
+<% end %>

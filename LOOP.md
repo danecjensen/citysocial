@@ -50,13 +50,13 @@ happening in Austin and like city council type stuff."*
 
 Items marked *(needs news module)* depend on the `news` module landing first.
 
-- [ ] Ingest City of Austin council follow-ups and city news releases into a
+- [x] Ingest City of Austin council follow-ups and city news releases into a
       `news` module with a `/news` front page *(the first newsroom PR)*
 - [ ] Schedule the news sync daily (Sidekiq-cron or Heroku Scheduler running
       `bin/rails news:sync`) and report counts in the run log *(needs news module)*
-- [ ] Put the latest three stories at the top of the home feed as a "Today in
+- [x] Put the latest three stories at the top of the home feed as a "Today in
       Austin" strip, via the news module's public API *(needs news module)*
-- [ ] Topic sections from council tags (Housing, Transportation, Parks,
+- [x] Topic sections from council tags (Housing, Transportation, Parks,
       Public Safety) with their own pages *(needs news module)*
 - [x] Council meeting pages: one story per upcoming regular meeting, built from
       the city's posted agenda, listing the items residents will care about
@@ -65,13 +65,14 @@ Items marked *(needs news module)* depend on the `news` module landing first.
       when a new story matches *(needs news module)*
 - [ ] "Make your own paper": a resident picks topics and districts and gets a
       personal front page *(needs news module)*
-- [ ] Comments and reactions on stories, by projecting stories into the feed
+- [x] Comments and reactions on stories, by projecting stories into the feed
       the way other modules do *(needs news module)*
 - [x] A weekly "This week at City Hall" digest page generated from the
       week's stories *(needs news module)*
 - [ ] Add more public sources one at a time (Austin Public Library events,
       CapMetro service alerts, permits and zoning cases), each with its own
       fetcher, fixture-based tests, and a note on the source's terms
+      *(zoning cases done; building permits and library events remain)*
 
 ## Hard rules for news sources
 
