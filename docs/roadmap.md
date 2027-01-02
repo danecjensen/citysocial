@@ -19,6 +19,8 @@
   the city's Zoning Cases open data at `/news/zoning`, filtered by Council
   district, with the newest four on the front page. Applicant and owner contact
   details in the dataset are never requested.
+- news weekly digest: "This week at City Hall" at `/news/week`, and any past week
+  at `/news/week/<monday>`: Council meetings plus follow-ups by lead department.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to
   analytics bridge, authentication lifecycle events, environment-safe setup,

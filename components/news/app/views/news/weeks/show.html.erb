@@ -1,0 +1,65 @@
+<p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
+<%= render PlatformCore::Ui::PageHeaderComponent.new(
+      title: @week.current? ? "This week at City Hall" : "The week at City Hall",
+      subtitle: "#{@week.starts_on.strftime('%B %-d')} to #{@week.ends_on.strftime('%B %-d, %Y')}") do |header| %>
+  <% header.with_actions do %>
+    <% if @earlier %>
+      <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: week_path(@week.previous)) do %>← Previous week<% end %>
+    <% end %>
+    <% unless @week.current? %>
+      <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: week_path(@week.next)) do %>Next week →<% end %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if @week.empty? %>
+  <%= render PlatformCore::Ui::EmptyStateComponent.new(
+        title: @week.current? ? "Nothing from City Hall yet this week" : "Nothing from City Hall that week",
+        body: "Council meetings and the city's updates on Council's directives show up here.") do |empty| %>
+    <% if @earlier %>
+      <% empty.with_action do %>
+        <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: week_path(@earlier)) do %>See the week of <%= @earlier.starts_on.strftime("%B %-d") %><% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <div class="mx-auto max-w-3xl space-y-8">
+    <% if @week.meetings.any? %>
+      <section aria-labelledby="meetings-heading">
+        <h2 id="meetings-heading" class="mb-2 font-display text-lg font-black text-ink">Council meetings</h2>
+        <ul class="divide-y divide-line">
+          <% @week.meetings.each do |story| %>
+            <li class="py-3">
+              <%= link_to story.headline, story_path(story), class: "font-display text-base font-bold leading-snug text-ink hover:text-brand-700" %>
+              <p class="mt-1 text-sm text-ink-muted"><%= story.summary %></p>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <% if @week.updates.any? %>
+      <p class="text-sm text-ink-muted">
+        The city posted <%= pluralize(@week.updates.size, "update") %> on Council's directives<% if @week.closed_count.positive? %>
+        and marked <%= @week.closed_count %> of them closed<% end %>. Each one is listed in the week of its latest update.
+      </p>
+      <% @week.updates_by_department.each do |department, stories| %>
+        <section>
+          <h2 class="mb-2 font-display text-lg font-black text-ink"><%= department || "Other updates" %></h2>
+          <ul class="divide-y divide-line">
+            <% stories.each do |story| %>
+              <li class="py-3">
+                <%= link_to story.headline, story_path(story), class: "font-display text-base font-bold leading-snug text-ink hover:text-brand-700" %>
+                <p class="mt-1 line-clamp-3 text-sm leading-snug text-ink-muted"><%= story.summary %></p>
+                <p class="mt-2 flex flex-wrap items-center gap-2">
+                  <% if story.closed? %><%= render PlatformCore::Ui::BadgeComponent.new(variant: :success) do %>Closed<% end %><% end %>
+                  <time class="font-mono text-xs text-ink-muted" datetime="<%= story.published_on.iso8601 %>">Updated <%= story.published_on.strftime("%A, %b %-d") %></time>
+                </p>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

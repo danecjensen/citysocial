@@ -67,7 +67,7 @@ Items marked *(needs news module)* depend on the `news` module landing first.
       personal front page *(needs news module)*
 - [x] Comments and reactions on stories, by projecting stories into the feed
       the way other modules do *(needs news module)*
-- [ ] A weekly "This week at City Hall" digest page generated from the
+- [x] A weekly "This week at City Hall" digest page generated from the
       week's stories *(needs news module)*
 - [ ] Add more public sources one at a time (Austin Public Library events,
       CapMetro service alerts, permits and zoning cases), each with its own

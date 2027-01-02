@@ -26,6 +26,10 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 - `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
   council tags and city departments each one covers. When a source starts using
   a new tag, add it there; no migration or re-sync is needed.
+- `News::Week` is one Monday-to-Sunday week in Austin time, built from stored
+  stories at request time. A follow-up counts in the week of its latest update,
+  so older weeks thin out as items change. It groups by lead department because
+  council topic tags are missing from most items.
 - `News::Sources::CouncilMeetings` makes one story per regular Council meeting
   and keeps its notable items in `details["agenda"]`. `News::AgendaItem` holds
   the rules that sort items into kinds; routine items are only counted. Test a

@@ -69,6 +69,16 @@ module News
       council_date.present? && council_date >= Time.current.in_time_zone(TIME_ZONE).to_date
     end
 
+    # The city marks a Council follow-up "Closed" once the work is reported done.
+    def closed?
+      details["item_status"].to_s.casecmp?("closed")
+    end
+
+    # "Austin Housing" => "Housing"; nil when the city names no department.
+    def department_label
+      details["lead_department"].to_s.delete_prefix("Austin ").strip.presence
+    end
+
     # Agenda items worth a resident's attention, grouped by News::AgendaItem
     # kind in display order. Empty for anything but a Council meeting.
     def agenda_by_kind

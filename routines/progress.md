@@ -407,6 +407,7 @@ Notes: Master green on arrival (401 examples), 409 after. DanesIdeas Inbox empty
 Learnings:
 - To put a module's content on the home feed, register a component with PlatformCore::HomePanels from its engine; feed must not name it.
 - `bin/rails news:sync` reaches the live city sources from this container, so real stories are available for screenshots.
+
 ## 2026-12-28 13:08 — F-041
 Outcome: shipped
 PR: https://github.com/danecjensen/citysocial/pull/62
@@ -416,6 +417,15 @@ Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty
 Learnings:
 - Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
 - The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
+
+## 2026-12-30 13:09 — F-042
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/65
+Changed: components/news/app/models/news/{week,story}.rb, components/news/app/controllers/news/weeks_controller.rb, components/news/app/views/news/{weeks,stories}, components/news/config/routes.rb, spec/requests/news_weeks_spec.rb, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Helps residents catch up on city decisions quickly without following the site daily.
+Notes: Master green on arrival (421 examples), 430 after. DanesIdeas Inbox empty. Took F-042 from the queue in open PRs #61/#64; F-039 (daily sync) is still blocked on Dane, and follows and "make your own paper" need a migration. Open PR #64 lands six older PRs but its CI fails on 4 specs of its own; left alone.
+Learnings:
+- Council follow-ups nearly always name a lead department but rarely a topic tag, so group by department.
 
 ## 2026-12-31 13:08 — F-044
 Outcome: shipped

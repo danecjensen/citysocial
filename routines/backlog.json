@@ -686,7 +686,7 @@
       "evidence": "LOOP.md newsroom backlog: \"A weekly \\\"This week at City Hall\\\" digest page generated from the week's stories\"",
       "northstar_fit": "Helps residents catch up on city decisions quickly without following the site daily.",
       "acceptance": [
-        "A page lists the City Hall stories of one Austin-time week, grouped by topic",
+        "A page lists the City Hall stories of one Austin-time week, grouped by lead department",
         "Residents can move to the previous week",
         "A week with no stories shows an EmptyState",
         "No migration"
@@ -703,7 +703,7 @@
       "kind": "module_feature",
       "product_family": "news",
       "milestone": "weekly-digest",
-      "notes": "Built in open PR #65, which adds its own done entry; keep one F-042 when merging."
+      "notes": "Queued in open PR #61 (also in #64); keep this done entry when merging. Grouped by department because most council items have no topic tag."
     },
     {
       "id": "F-043",
