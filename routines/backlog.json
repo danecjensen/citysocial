@@ -97,7 +97,7 @@
       "origin": "danes-ideas",
       "attempts": 1,
       "created": "2026-12-31",
-      "pr": null,
+      "pr": "https://github.com/danecjensen/citysocial/pull/69",
       "kind": "module_feature",
       "product_family": "news",
       "milestone": "my-paper",
