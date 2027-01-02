@@ -6,6 +6,14 @@ module Feed
       Feed::Events.subscribe!
     end
 
+    # Feed owns comments and reactions, so it draws the conversation under any
+    # page a sibling module opens for discussion.
+    config.to_prepare do
+      PlatformCore::Conversations.register(module_key: "feed") do |subject, user|
+        Feed::ConversationComponent.new(subject: subject, user: user)
+      end
+    end
+
     config.generators { |g| g.test_framework :rspec }
 
     initializer "feed.append_migrations" do |app|

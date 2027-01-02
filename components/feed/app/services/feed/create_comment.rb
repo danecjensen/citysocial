@@ -17,7 +17,8 @@ module Feed
         comment_id: comment.id,
         post_id: post.id,
         author_id: author_id,
-        post_author_id: post.author_id
+        post_author_id: post.author_id,
+        source: post.source
       )
       Result.new(status: :created, comment: comment, errors: [])
     end

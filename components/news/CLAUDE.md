@@ -33,6 +33,9 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 - `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
   council tags and city departments each one covers. When a source starts using
   a new tag, add it there; no migration or re-sync is needed.
+- Residents comment on and react to a story through `PlatformCore::Conversations`;
+  `News::Story#conversation_subject` names the story. News stores no responses and
+  never names feed. The subject key contains the story id, so never recreate rows.
 - `News::FrontPage.latest` is the read-only API for other modules.
 - `News::HomeStripComponent` is the home feed's "Today in Austin" strip,
   registered with `PlatformCore::HomePanels` in `lib/news/engine.rb`.
