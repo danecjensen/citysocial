@@ -426,3 +426,13 @@ Notes: Master green on arrival (458 examples), 472 after. DanesIdeas Inbox empty
 Learnings:
 - To let residents respond to a module's page, render PlatformCore::Conversations.component(subject, current_user); feed supplies comments and reactions.
 - Do not project synced content into the feed in bulk: the home feed shows 50 posts and a first sync creates about 60 stories.
+
+## 2027-01-01 13:08 — F-049
+Outcome: shipped
+PR: https://github.com/danecjensen/citysocial/pull/68
+Changed: components/news/app/models/news/{zoning_code,story}.rb, components/news/app/models/news/sources/zoning_cases.rb, components/news/app/public/news/{sync,front_page}.rb, components/news/app/controllers/news/{zoning_cases,stories}_controller.rb, components/news/app/views/news, components/news/config/routes.rb, specs, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Shows residents what may be built near them while the request is still open, core city-decision news they can narrow to their own district.
+Notes: Master green on arrival (458 examples), 483 after. DanesIdeas Inbox empty. F-042, F-044 and CapMetro alerts are in open PRs #65, #66 and #67. Daily sync (F-039) needs Dane; topic follows and make-your-own-paper need migrations. Picked zoning cases over library events because the data is updated daily, licensed Public Domain, and on data.austintexas.gov, which production can reach; the library's listing on that portal dates from 2016.
+Learnings:
+- Open data sets can carry names and phone numbers next to the public facts. Ask for named columns with $select, and add a spec that the contact columns are never requested.
+- data.austintexas.gov sometimes answers 503 "Service unavailable"; retry before concluding a dataset is broken.

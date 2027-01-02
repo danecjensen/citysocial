@@ -15,6 +15,10 @@
 - news conversations: residents comment on and react to a story on its own page,
   through the kernel's `Conversations` registry and the feed's existing comments
   and reactions. The first response puts the story on the home feed.
+- news zoning cases: rezoning, historic zoning and neighborhood plan requests from
+  the city's Zoning Cases open data at `/news/zoning`, filtered by Council
+  district, with the newest four on the front page. Applicant and owner contact
+  details in the dataset are never requested.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to
   analytics bridge, authentication lifecycle events, environment-safe setup,

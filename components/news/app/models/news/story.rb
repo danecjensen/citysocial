@@ -5,8 +5,11 @@ module News
   class Story < ApplicationRecord
     TIME_ZONE = "America/Chicago".freeze
 
+    ZONING = "zoning".freeze
+
     SECTIONS = {
       "city_hall" => "City Hall",
+      ZONING => "Zoning",
       "city_news" => "City News",
       "public_safety" => "Public Safety",
       "health" => "Health"
@@ -25,6 +28,10 @@ module News
 
     scope :latest, -> { order(published_at: :desc, id: :desc) }
     scope :in_section, ->(key) { where(section: key) }
+    # Everything that can lead the paper. Zoning cases arrive several a week and
+    # have their own page, so they stay out of the general headlines.
+    scope :headlines, -> { where.not(section: ZONING) }
+    scope :in_council_district, ->(number) { where("details->>'council_district' = ?", number.to_s) }
     scope :tagged, ->(topic) { where("? = ANY (topics)", topic) }
 
     scope :tagged_any, ->(topics) { where("topics && ARRAY[?]::varchar[]", topics) }

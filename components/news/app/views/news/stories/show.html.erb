@@ -1,5 +1,8 @@
 <% labels = { "request_type" => "Council action", "council_date" => "Council date", "sponsor" => "Sponsor",
-              "co_sponsors" => "Co-sponsors", "lead_department" => "Lead department", "item_status" => "Item status" } %>
+              "co_sponsors" => "Co-sponsors", "lead_department" => "Lead department", "item_status" => "Item status",
+              "case_status" => "Case status", "case_number" => "Case number", "address" => "Address",
+              "council_district" => "Council district", "existing_zoning" => "Zoning now",
+              "proposed_zoning" => "Zoning requested" } %>
 <div class="mx-auto max-w-3xl">
   <p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
   <%= render "news/stories/story", story: @story, lead: true %>
