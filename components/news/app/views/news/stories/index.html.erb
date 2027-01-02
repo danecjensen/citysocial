@@ -1,10 +1,11 @@
 <%= render PlatformCore::Ui::PageHeaderComponent.new(
       title: "The Austin Paper",
       subtitle: "What City Hall is deciding and what the city is announcing, from public sources, updated every day.") do |header| %>
-  <% if @section || @topic %>
-    <% header.with_actions do %>
+  <% header.with_actions do %>
+    <% if @section || @topic %>
       <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: root_path) do %>All stories<% end %>
     <% end %>
+    <%= render PlatformCore::Ui::ButtonComponent.new(variant: :primary, href: paper_path) do %><%= cookies[News::PapersController::COOKIE].present? ? "My paper" : "Make your own paper" %><% end %>
   <% end %>
 <% end %>
 

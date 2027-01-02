@@ -4,13 +4,13 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 
 ## Boundaries
 - Depends ONLY on `platform_core`. Never reference another module's classes.
-- Cross-module communication goes through `PlatformCore::EventBus`. This module publishes no events yet.
+- Cross-module communication goes through `PlatformCore::EventBus`. Published events are listed in `lib/news/events.rb`.
 - Anything other modules need from here goes in `app/public/news/`.
 
 ## Conventions
 - Controllers inherit from `PlatformCore::BaseController`.
 - Models inherit from `News::ApplicationRecord` and use the table prefix `news_`.
-- Every new event must be documented in `lib/news/events.rb` (create it with the first event).
+- Every new event must be documented in `lib/news/events.rb`.
 
 ## How stories get in
 - `News::Sync` (app/public) is the only writer. It runs each source in
@@ -33,6 +33,11 @@ Nested memory for this module. Read alongside the root CLAUDE.md.
 - `News::TopicSection` lists the named sections at `/news/topics/:slug` and the
   council tags and city departments each one covers. When a source starts using
   a new tag, add it there; no migration or re-sync is needed.
+- `News::Paper` is a resident's own front page at `/news/mine`. Picks are slugs
+  in the `news_paper` cookie, so there is no table and no login. Anything that
+  can be picked needs `name`, `slug` and `stories`; unknown slugs are ignored.
+- `News::CouncilMember` is read from the sponsor names on stories. Do not add a
+  hand-kept roster or member-to-district map: it goes stale at every election.
 - `News::FrontPage.latest` is the read-only API for other modules.
 - `News::HomeStripComponent` is the home feed's "Today in Austin" strip,
   registered with `PlatformCore::HomePanels` in `lib/news/engine.rb`.

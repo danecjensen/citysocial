@@ -1,0 +1,26 @@
+<p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
+<%= render PlatformCore::Ui::PageHeaderComponent.new(
+      title: "My paper", subtitle: "Stories about #{@paper.pick_names.to_sentence}.") do |header| %>
+  <% header.with_actions do %>
+    <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: edit_paper_path) do %>Change my picks<% end %>
+  <% end %>
+<% end %>
+
+<% if @stories.any? %>
+  <div class="mx-auto max-w-3xl">
+    <% @stories.each_with_index do |story, index| %>
+      <div class="<%= index.zero? ? "mb-6" : "border-b border-line last:border-b-0" %>">
+        <p class="<%= index.zero? ? "mb-2 text-xs text-ink-faint" : "pt-4 text-xs text-ink-faint" %>">In your paper for <%= @paper.reasons_for(story).to_sentence %></p>
+        <%= render "news/stories/story", story: story, lead: index.zero? %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <%= render PlatformCore::Ui::EmptyStateComponent.new(
+        title: "Nothing on your picks yet",
+        body: "New stories on #{@paper.pick_names.to_sentence(two_words_connector: ' or ', last_word_connector: ', or ')} will show up here.") do |empty| %>
+    <% empty.with_action do %>
+      <%= render PlatformCore::Ui::ButtonComponent.new(variant: :secondary, href: root_path) do %>Read all stories<% end %>
+    <% end %>
+  <% end %>
+<% end %>

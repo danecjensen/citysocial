@@ -10,8 +10,33 @@
     "Editing the @theme design tokens or the standalone Tailwind build config"
   ],
   "check_command": "bin/verify",
-  "next_id": 44,
+  "next_id": 51,
   "items": [
+    {
+      "id": "F-050",
+      "title": "Match topic sections by lead department as well as tag",
+      "problem": "Topic pages and My paper miss most relevant stories because the city tags few Council items.",
+      "evidence": "components/news/app/models/news/topic_section.rb matches tags only; a real sync on 2027-01-02 put 4 stories under Housing and none under Transportation, while 12 items named Austin Housing and 2 named Austin Transportation and Public Works as lead department.",
+      "northstar_fit": "Makes a resident's chosen topics actually cover what the city is doing about them.",
+      "acceptance": [
+        "Each topic section also matches the lead departments that belong to it",
+        "Topic pages and My paper use the same rule",
+        "No migration"
+      ],
+      "impact": 4,
+      "effort": 1,
+      "confidence": 0.85,
+      "score": 3.4,
+      "status": "ready",
+      "origin": "auto",
+      "attempts": 0,
+      "created": "2027-01-02",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "topic-sections",
+      "notes": ""
+    },
     {
       "id": "F-001",
       "title": "Give icon-only vote buttons accessible labels",
@@ -49,6 +74,34 @@
       "attempts": 1,
       "created": "2026-08-04",
       "pr": "https://github.com/danecjensen/citysocial/pull/1"
+    },
+    {
+      "id": "F-048",
+      "title": "Let residents make their own front page",
+      "problem": "Every resident sees the same front page, whatever they care about.",
+      "evidence": "LOOP.md newsroom backlog: \"\"Make your own paper\": a resident picks topics and districts and gets a personal front page\"",
+      "northstar_fit": "Delivers the make-your-own Austin newspaper directly: a front page each resident shapes to their own interests.",
+      "acceptance": [
+        "A resident picks topics and Council members and sees a front page of only matching stories",
+        "Each story appears once and says which pick put it there",
+        "Picks are remembered on the next visit and can be changed or cleared, without logging in",
+        "A resident with no picks still sees the shared front page at /news",
+        "Unknown picks and damaged cookies never cause an error",
+        "No migration"
+      ],
+      "impact": 5,
+      "effort": 3,
+      "confidence": 0.8,
+      "score": 1.33,
+      "status": "done",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2026-12-31",
+      "pr": "https://github.com/danecjensen/citysocial/pull/69",
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "my-paper",
+      "notes": "Open PR #66 queued this as blocked on a migration; storing picks in a browser cookie removes that need. Saving them to an account still needs one."
     },
     {
       "id": "F-003",
