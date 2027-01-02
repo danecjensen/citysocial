@@ -65,7 +65,7 @@ Items marked *(needs news module)* depend on the `news` module landing first.
       when a new story matches *(needs news module)*
 - [ ] "Make your own paper": a resident picks topics and districts and gets a
       personal front page *(needs news module)*
-- [ ] Comments and reactions on stories, by projecting stories into the feed
+- [x] Comments and reactions on stories, by projecting stories into the feed
       the way other modules do *(needs news module)*
 - [ ] A weekly "This week at City Hall" digest page generated from the
       week's stories *(needs news module)*

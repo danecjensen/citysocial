@@ -13,34 +13,6 @@
   "next_id": 50,
   "items": [
     {
-      "id": "F-049",
-      "title": "Publish zoning cases with a filter by Council district",
-      "problem": "Residents have no simple way to see who is asking to rezone property near them, or where each request stands.",
-      "evidence": "LOOP.md newsroom backlog: \"Add more public sources one at a time (Austin Public Library events, CapMetro service alerts, permits and zoning cases), each with its own fetcher, fixture-based tests, and a note on the source's terms\"",
-      "northstar_fit": "Shows residents what may be built near them while the request is still open, core city-decision news they can narrow to their own district.",
-      "acceptance": [
-        "Each zoning case has one story with its status, address, district and current and requested zoning",
-        "Residents can list cases for one Council district",
-        "Cases do not push other stories off the front page or home strip",
-        "Applicant and owner contact details are never requested",
-        "A failing source does not stop the sync; the parser is tested against a saved fixture",
-        "No migration"
-      ],
-      "impact": 4,
-      "effort": 2,
-      "confidence": 0.85,
-      "score": 1.7,
-      "status": "done",
-      "origin": "danes-ideas",
-      "attempts": 1,
-      "created": "2027-01-01",
-      "pr": "https://github.com/danecjensen/citysocial/pull/68",
-      "kind": "module_feature",
-      "product_family": "news",
-      "milestone": "zoning-cases",
-      "notes": "F-044 to F-048 are reserved by open PR #66."
-    },
-    {
       "id": "F-001",
       "title": "Give icon-only vote buttons accessible labels",
       "problem": "The upvote/downvote controls are icon-only glyphs with no accessible name.",
@@ -731,7 +703,7 @@
       "kind": "module_feature",
       "product_family": "news",
       "milestone": "weekly-digest",
-      "notes": ""
+      "notes": "Built in open PR #65, which adds its own done entry; keep one F-042 when merging."
     },
     {
       "id": "F-043",
@@ -759,6 +731,159 @@
       "product_family": "news",
       "milestone": "council-meetings",
       "notes": "F-039 to F-042 are reserved by open PRs #61 and #62. No meeting was upcoming on 2026-12-29, so the live 'Next Scheduled Meeting' markup is unconfirmed."
+    },
+    {
+      "id": "F-044",
+      "title": "Let residents comment on and react to news stories",
+      "problem": "Residents can read a story but cannot respond to it or see what neighbors think.",
+      "evidence": "LOOP.md newsroom backlog: \"Comments and reactions on stories, by projecting stories into the feed the way other modules do\"",
+      "northstar_fit": "Turns the paper into a conversation between neighbors, the social half of a city newspaper.",
+      "acceptance": [
+        "A signed-in resident can comment on and react to a story on its own page",
+        "The first response puts the story on the home feed once; later responses join the same conversation",
+        "Syncing stories alone adds nothing to the home feed",
+        "Signed-out visitors are asked to log in and see no resident comments",
+        "No migration, and news and feed never name each other"
+      ],
+      "impact": 5,
+      "effort": 3,
+      "confidence": 0.85,
+      "score": 1.42,
+      "status": "done",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2026-12-31",
+      "pr": "https://github.com/danecjensen/citysocial/pull/66",
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "story-conversations",
+      "notes": "System post is created on first response, not on sync, to avoid flooding the 50-post home feed."
+    },
+    {
+      "id": "F-045",
+      "title": "Add CapMetro service alerts to the paper",
+      "problem": "The paper says nothing about bus and rail disruptions residents face today.",
+      "evidence": "LOOP.md newsroom backlog: \"Add more public sources one at a time (Austin Public Library events, CapMetro service alerts, permits and zoning cases)\"",
+      "northstar_fit": "Helps residents get around the city, a daily utility reason to open the paper.",
+      "acceptance": [
+        "A CapMetro source with fixture-based tests upserts current alerts",
+        "The source terms are checked and noted",
+        "A failing source does not stop the sync"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "confidence": 0.7,
+      "score": 1.4,
+      "status": "ready",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-31",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "capmetro-alerts",
+      "notes": "Confirm a public feed that needs no key and permits reuse first."
+    },
+    {
+      "id": "F-046",
+      "title": "Add Austin Public Library events to the paper",
+      "problem": "The paper covers City Hall but not free things to do at the libraries.",
+      "evidence": "LOOP.md newsroom backlog: \"Add more public sources one at a time (Austin Public Library events, CapMetro service alerts, permits and zoning cases)\"",
+      "northstar_fit": "Covers what is happening this week in Austin, not only what Council decides.",
+      "acceptance": [
+        "A library events source with fixture-based tests upserts upcoming events",
+        "The source terms are checked and noted",
+        "A failing source does not stop the sync"
+      ],
+      "impact": 3,
+      "effort": 2,
+      "confidence": 0.7,
+      "score": 1.05,
+      "status": "ready",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-31",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "library-events",
+      "notes": "Check overlap with the events module first."
+    },
+    {
+      "id": "F-047",
+      "title": "Let residents follow a topic or council member",
+      "problem": "Residents cannot hear about a new story on something they care about.",
+      "evidence": "LOOP.md newsroom backlog: \"Let residents follow a topic or a council member and get a notification when a new story matches\"",
+      "northstar_fit": "Brings residents back only when something they chose has news.",
+      "acceptance": [
+        "A resident can follow and unfollow a topic or council member",
+        "A new matching story notifies followers once"
+      ],
+      "impact": 5,
+      "effort": 3,
+      "confidence": 0.8,
+      "score": 1.33,
+      "status": "blocked",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-31",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "topic-follows",
+      "notes": "needs-human-approval: needs a table for follows, which is a schema migration."
+    },
+    {
+      "id": "F-048",
+      "title": "Let residents make their own front page",
+      "problem": "Every resident sees the same front page.",
+      "evidence": "LOOP.md newsroom backlog: \"a resident picks topics and districts and gets a personal front page\"",
+      "northstar_fit": "This is the make-your-own newspaper Dane describes.",
+      "acceptance": [
+        "A resident picks topics and sees a personal front page",
+        "A resident with no picks sees the shared front page"
+      ],
+      "impact": 5,
+      "effort": 3,
+      "confidence": 0.8,
+      "score": 1.33,
+      "status": "blocked",
+      "origin": "danes-ideas",
+      "attempts": 0,
+      "created": "2026-12-31",
+      "pr": null,
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "personal-front-page",
+      "notes": "needs-human-approval: needs a table for preferences, which is a schema migration. Could share it with F-047."
+    },
+    {
+      "id": "F-049",
+      "title": "Publish zoning cases with a filter by Council district",
+      "problem": "Residents have no simple way to see who is asking to rezone property near them, or where each request stands.",
+      "evidence": "LOOP.md newsroom backlog: \"Add more public sources one at a time (Austin Public Library events, CapMetro service alerts, permits and zoning cases), each with its own fetcher, fixture-based tests, and a note on the source's terms\"",
+      "northstar_fit": "Shows residents what may be built near them while the request is still open, core city-decision news they can narrow to their own district.",
+      "acceptance": [
+        "Each zoning case has one story with its status, address, district and current and requested zoning",
+        "Residents can list cases for one Council district",
+        "Cases do not push other stories off the front page or home strip",
+        "Applicant and owner contact details are never requested",
+        "A failing source does not stop the sync; the parser is tested against a saved fixture",
+        "No migration"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "confidence": 0.85,
+      "score": 1.7,
+      "status": "done",
+      "origin": "danes-ideas",
+      "attempts": 1,
+      "created": "2027-01-01",
+      "pr": "https://github.com/danecjensen/citysocial/pull/68",
+      "kind": "module_feature",
+      "product_family": "news",
+      "milestone": "zoning-cases",
+      "notes": "F-044 to F-048 are reserved by open PR #66."
     }
   ]
 }

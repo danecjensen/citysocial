@@ -26,5 +26,11 @@ Put a file in `app/public/` only when a sibling module actually calls it.
 - Engagement writes go through the matching command object (`CreateComment`,
   `ReactToPost`, `ToggleSave`, or `CastPollVote`) so each successful action emits
   one content-free domain event.
+- `Feed::Conversation` puts comments and reactions under a page another module
+  owns (news stories). The page asks `PlatformCore::Conversations` for a
+  component; feed registers it in `lib/feed/engine.rb`. The system post behind it
+  is created on the first response, never on sync, so the home feed only shows
+  what people talk about. Its subject travels as a signed token; never accept a
+  title or path from the request.
 - The home feed renders `PlatformCore::HomePanels` above the composer. A sibling
   that wants space there registers a panel; feed never names it.

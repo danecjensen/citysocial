@@ -27,7 +27,8 @@ module Feed
         user_id: user_id,
         kind: requested_kind,
         state: state,
-        post_author_id: post.author_id
+        post_author_id: post.author_id,
+        source: post.source
       )
       state
     end

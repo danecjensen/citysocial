@@ -76,6 +76,11 @@ module News
       News::AgendaItem::KINDS.keys.filter_map { |kind| [kind, items[kind]] if items[kind] }.to_h
     end
 
+    # What residents are talking about when they respond to this story.
+    def conversation_subject
+      PlatformCore::Conversations::Subject.new(key: "news.story:#{id}", title: headline, path: "/news/s/#{id}")
+    end
+
     def section_label
       SECTIONS.fetch(section)
     end

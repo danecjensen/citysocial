@@ -5,5 +5,8 @@ Feed::Engine.routes.draw do
     resource :save, only: %i[create destroy]
     resources :poll_votes, only: :create, param: :option_id
   end
+  # Responses to another module's page (a news story), identified by a signed subject.
+  post "conversations/comments", to: "conversations#comment", as: :conversation_comments
+  post "conversations/reaction", to: "conversations#react", as: :conversation_reaction
   root to: "posts#index"
 end
