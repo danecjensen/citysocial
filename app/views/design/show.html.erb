@@ -128,6 +128,7 @@
         <%= render PlatformCore::Ui::FormFieldComponent.new(form: f, attribute: :password, type: :password_field, label: "Password") %>
         <%= render PlatformCore::Ui::FormFieldComponent.new(form: f, attribute: :category, type: :select, label: "Category", collection: [["Housing", "housing"], ["For sale", "for_sale"]], include_blank: "Choose one") %>
         <%= render PlatformCore::Ui::FormFieldComponent.new(form: f, attribute: :avatar, type: :file_field, label: "Profile photo", accept: "image/png,image/jpeg,image/webp") %>
+        <%= render PlatformCore::Ui::CheckboxGroupComponent.new(name: "demo[topics]", legend: "Topics", options: [["Housing", "housing"], ["Parks", "parks"]], selected: ["parks"], hint: "Pick as many as you like.") %>
       <% end %>
     </div>
   </section>

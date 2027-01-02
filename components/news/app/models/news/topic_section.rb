@@ -16,6 +16,11 @@ module News
       matching = matching.or(News::Story.in_section(story_section)) if story_section
       matching.latest
     end
+
+    # Whether a loaded story belongs here; the same rule as #stories.
+    def covers?(story)
+      topics.intersect?(story.topics) || (story_section.present? && story.section == story_section)
+    end
   end
 
   # story_section also pulls in a whole News::Story section, tagged or not.

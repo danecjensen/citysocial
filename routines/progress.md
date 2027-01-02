@@ -416,3 +416,13 @@ Notes: Master green on arrival (401 examples), 407 after. DanesIdeas Inbox empty
 Learnings:
 - Postgres works without editing pg_hba.conf: set a password for the postgres role over the local socket and export DATABASE_PASSWORD, as CI does.
 - The council data is thinly tagged (about 8 of the newest 50 items), so anything built on topics needs a good empty state.
+
+## 2027-01-02 13:08 — F-048
+Outcome: shipped
+PR: PRLINK
+Changed: components/news/app/models/news/{paper,council_member,topic_section}.rb, components/news/app/controllers/news/papers_controller.rb, components/news/app/views/news/{papers,stories}, components/news/lib/news/events.rb, components/news/config/routes.rb, components/platform_core/app/public/platform_core/ui/checkbox_group_component.rb, app/views/design/show.html.erb, specs, LOOP.md, docs/roadmap.md, components/news/{CLAUDE,README}.md, routines/backlog.json
+North Star: Delivers the make-your-own Austin newspaper directly: a front page each resident shapes to their own interests.
+Notes: Master green on arrival (458 examples), 470 after. DanesIdeas Inbox empty. F-042, F-044, CapMetro alerts and F-049 are in open PRs #65 to #68. PR #66 had F-048 blocked because it assumed a table; a browser cookie avoids the migration. Queued F-050 from real sync counts. This makes 5 open claude/* PRs, so one more reaches the circuit breaker.
+Learnings:
+- Before blocking an item on a migration, check whether a validated browser cookie is enough for a first version.
+- The council data names a sponsor on nearly every item (50 of 61 stories) but a topic tag on few, so sponsors and departments are the better hooks for personalizing.

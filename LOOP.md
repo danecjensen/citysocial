@@ -63,8 +63,9 @@ Items marked *(needs news module)* depend on the `news` module landing first.
       *(needs news module)*
 - [ ] Let residents follow a topic or a council member and get a notification
       when a new story matches *(needs news module)*
-- [ ] "Make your own paper": a resident picks topics and districts and gets a
-      personal front page *(needs news module)*
+- [x] "Make your own paper": a resident picks topics and districts and gets a
+      personal front page *(needs news module)* *(picks are topics and Council
+      members, saved in the browser; districts and account-saved picks remain)*
 - [ ] Comments and reactions on stories, by projecting stories into the feed
       the way other modules do *(needs news module)*
 - [ ] A weekly "This week at City Hall" digest page generated from the

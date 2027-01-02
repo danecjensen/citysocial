@@ -1,0 +1,22 @@
+<p class="mb-4"><%= link_to "← The Austin Paper", root_path, class: "text-sm font-semibold text-brand-700 hover:underline" %></p>
+<%= render PlatformCore::Ui::PageHeaderComponent.new(
+      title: "Make your own paper",
+      subtitle: "Pick what you care about and get a front page with just those stories.") %>
+
+<div class="max-w-2xl">
+  <%= form_with url: paper_path, method: :patch do %>
+    <%= render PlatformCore::Ui::CheckboxGroupComponent.new(
+          name: "topics", legend: "Topics",
+          options: News::TopicSection.all.map { |section| [section.name, section.slug] },
+          selected: @paper.topic_slugs) %>
+    <% if @council_members.any? %>
+      <%= render PlatformCore::Ui::CheckboxGroupComponent.new(
+            name: "members", legend: "Council members",
+            hint: "Items they sponsored or co-sponsored. Includes former members whose items the city still reports on.",
+            options: @council_members.map { |member| [member.name, member.slug] },
+            selected: @paper.member_slugs) %>
+    <% end %>
+    <%= render PlatformCore::Ui::ButtonComponent.new do %>Save my paper<% end %>
+  <% end %>
+  <p class="mt-3 text-xs text-ink-faint">Your picks are saved in this browser only. To start over, untick everything and save.</p>
+</div>

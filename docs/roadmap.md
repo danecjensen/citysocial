@@ -12,6 +12,10 @@
 - news Council meetings: one story per regular meeting from the City Clerk's
   posted agenda, listing hearings, zoning cases, policy and $10M+ items, with a
   "Next Council meeting" card on the front page.
+- news "My paper": `/news/mine` shows only the topics and Council members a
+  resident picks, saved in a browser cookie, with a reason on each story.
+  Introduced `PlatformCore::Ui::CheckboxGroupComponent`. Saving picks to an
+  account needs a table, so it waits for Dane.
 - product analytics: official PostHog Rails/Ruby SDKs, Turbo-aware browser
   identity, privacy-masked autocapture/session replay, content-free EventBus to
   analytics bridge, authentication lifecycle events, environment-safe setup,
